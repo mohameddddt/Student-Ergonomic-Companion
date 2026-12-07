@@ -1,0 +1,147 @@
+{
+  "landing": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "wcag": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "nodes": 10,
+      "sample": [
+        "h1 > .text-\\[\\#34c759\\]",
+        ".font-medium",
+        ".max-w-lg"
+      ]
+    }
+  ],
+  "audit-input": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "wcag": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "nodes": 6,
+      "sample": [
+        ".md\\:text-\\[19px\\]",
+        ".justify-between.text-\\[13px\\].font-medium > span:nth-child(1)",
+        ".justify-between.text-\\[13px\\].font-medium > span:nth-child(2)"
+      ]
+    }
+  ],
+  "audit-review": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "wcag": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "nodes": 14,
+      "sample": [
+        ".md\\:text-\\[19px\\]",
+        ".bg-transparent.rounded-\\[22px\\].p-4:nth-child(1) > .gap-1\\.5",
+        ".bg-transparent.rounded-\\[22px\\].p-4:nth-child(2) > .gap-1\\.5"
+      ]
+    },
+    {
+      "id": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodes": 5,
+      "sample": [
+        "input[value=\"8\"]",
+        "input[min=\"1\"]",
+        "input[max=\"7\"]"
+      ]
+    },
+    {
+      "id": "select-name",
+      "impact": "critical",
+      "help": "Select element must have an accessible name",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodes": 11,
+      "sample": [
+        "div:nth-child(2) > .grid-cols-1.md\\:grid-cols-2.gap-6 > .bg-transparent.rounded-\\[22px\\].p-4:nth-child(1) > .focus\\:border-\\[\\#34c759\\].focus\\:ring-\\[\\#34c759\\]\\/10",
+        "div:nth-child(2) > .grid-cols-1.md\\:grid-cols-2.gap-6 > .bg-transparent.rounded-\\[22px\\].p-4:nth-child(2) > .focus\\:border-\\[\\#34c759\\].focus\\:ring-\\[\\#34c759\\]\\/10",
+        "div:nth-child(2) > .grid-cols-1.md\\:grid-cols-2.gap-6 > .bg-transparent.rounded-\\[22px\\].p-4:nth-child(3) > .focus\\:border-\\[\\#34c759\\].focus\\:ring-\\[\\#34c759\\]\\/10"
+      ]
+    }
+  ],
+  "audit-results": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "wcag": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "nodes": 13,
+      "sample": [
+        ".md\\:text-\\[19px\\]",
+        ".bg-transparent.rounded-\\[22px\\].p-4:nth-child(1) > .gap-1\\.5",
+        ".bg-transparent.rounded-\\[22px\\].p-4:nth-child(2) > .gap-1\\.5"
+      ]
+    },
+    {
+      "id": "label",
+      "impact": "critical",
+      "help": "Form elements must have labels",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodes": 5,
+      "sample": [
+        "input[value=\"8\"]",
+        "input[min=\"1\"]",
+        "input[max=\"7\"]"
+      ]
+    },
+    {
+      "id": "select-name",
+      "impact": "critical",
+      "help": "Select element must have an accessible name",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodes": 11,
+      "sample": [
+        "div:nth-child(2) > .grid-cols-1.md\\:grid-cols-2.gap-6 > .bg-transparent.rounded-\\[22px\\].p-4:nth-child(1) > .focus\\:border-\\[\\#34c759\\].focus\\:ring-\\[\\#34c759\\]\\/10",
+        "div:nth-child(2) > .grid-cols-1.md\\:grid-cols-2.gap-6 > .bg-transparent.rounded-\\[22px\\].p-4:nth-child(2) > .focus\\:border-\\[\\#34c759\\].focus\\:ring-\\[\\#34c759\\]\\/10",
+        "div:nth-child(2) > .grid-cols-1.md\\:grid-cols-2.gap-6 > .bg-transparent.rounded-\\[22px\\].p-4:nth-child(3) > .focus\\:border-\\[\\#34c759\\].focus\\:ring-\\[\\#34c759\\]\\/10"
+      ]
+    }
+  ],
+  "privacy": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "wcag": [
+        "wcag2aa",
+        "wcag143"
+      ],
+      "nodes": 3,
+      "sample": [
+        ".mb-10",
+        ".leading-relaxed.text-\\[\\#86868b\\]",
+        ".pt-8 > .text-\\[\\#86868b\\]"
+      ]
+    }
+  ]
+}

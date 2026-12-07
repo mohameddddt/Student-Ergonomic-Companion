@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Ergonomic Companion – HCI Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+  :root { --brand:#0b6b73; --brand-soft:#e0f2f3; --ink:#15202b; --muted:#5b6168; --line:#e5e9eb; --bg:#f4f7f8; --warn:#b25000; --bad:#d70015; --ok:#1f7a36; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:#0d1416; font-family:'Lexend', system-ui, 'Segoe UI', Arial, sans-serif; color:var(--ink); }
+  .stage { position:fixed; inset:0; display:grid; place-items:center; }
+  .deck { width:1280px; height:720px; position:relative; transform-origin:center; }
+  section.slide { position:absolute; inset:0; background:#fff; padding:52px 68px; display:none; flex-direction:column; overflow:hidden; border-radius:6px; }
+  section.slide.active { display:flex; }
+  h1 { font-size:58px; line-height:1.05; margin:0 0 16px; letter-spacing:-0.01em; }
+  h2 { font-size:36px; margin:0 0 6px; letter-spacing:-0.01em; }
+  .kicker { color:var(--brand); font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:14px; margin-bottom:10px; }
+  .sub { color:var(--muted); font-size:19px; margin:0 0 22px; }
+  p, li { font-size:19px; line-height:1.45; }
+  ul { margin:0; padding-left:24px; } li { margin:5px 0; }
+  .grid { display:grid; gap:20px; } .g2 { grid-template-columns:1fr 1fr; } .g3 { grid-template-columns:repeat(3,1fr); } .g4 { grid-template-columns:repeat(4,1fr); }
+  .card { background:var(--bg); border-radius:18px; padding:18px 20px; }
+  .card h3 { margin:0 0 6px; font-size:19px; } .card p, .card li { font-size:15px; margin:4px 0; color:#2b3640; }
+  .stat { font-size:54px; font-weight:700; color:var(--brand); line-height:1; }
+  .stat-label { font-size:16px; margin-top:8px; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  img { display:block; max-width:100%; }
+  .shot { border-radius:12px; box-shadow:0 8px 28px rgba(0,0,0,.14); background:#fff; }
+  .phone { border-radius:20px; box-shadow:0 8px 28px rgba(0,0,0,.18); height:470px; width:auto; }
+  .row { display:flex; gap:18px; align-items:flex-start; }
+  .pill { display:inline-block; padding:3px 12px; border-radius:999px; font-size:13px; font-weight:700; background:var(--brand-soft); color:var(--brand); }
+  .good { color:var(--ok); font-weight:700; } .bad { color:var(--bad); font-weight:700; }
+  .todo { background:#fff4e5; border:2px dashed var(--warn); color:#7a3e00; border-radius:14px; padding:12px 16px; font-size:15px; }
+  section.slide.title-slide { background:linear-gradient(135deg,#06393e 0%, #0b6b73 60%, #138891 100%); color:#fff; justify-content:center; }
+  .title-slide .kicker { color:#bdf1f4; } .title-slide .sub { color:#e0f7f8; }
+  .team { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px 30px; font-size:19px; margin-top:24px; color:#fff; }
+  .footer { position:absolute; left:68px; right:68px; bottom:20px; display:flex; justify-content:space-between; color:var(--muted); font-size:13px; }
+  .title-slide .footer { color:#cdeff1; }
+  .controls { position:fixed; bottom:14px; right:18px; display:flex; gap:8px; z-index:5; }
+  .controls button { font:inherit; font-size:14px; background:#fff; color:#15202b; border:0; border-radius:999px; padding:8px 14px; cursor:pointer; }
+  .controls button:focus-visible { outline:3px solid #4fd1d9; outline-offset:2px; }
+  .persona { background:var(--bg); border-radius:18px; padding:15px 17px; }
+  .persona .who { font-weight:700; font-size:18px; } .persona .role { color:var(--brand); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  .persona q { display:block; font-style:italic; color:#2b3640; font-size:14px; margin:8px 0; }
+  .persona li { font-size:13.5px; margin:3px 0; }
+  pre { font-size:13px; background:var(--bg); padding:12px 14px; border-radius:12px; margin:0; line-height:1.35; }
+  @media print {
+    html, body { background:#fff; }
+    .stage { position:static; display:block; } .deck { transform:none !important; width:auto; height:auto; }
+    section.slide { display:flex !important; position:relative; width:1280px; height:720px; page-break-after:always; border-radius:0; }
+    .controls { display:none; }
+    @page { size:1280px 720px; margin:0; }
+  }
+</style>
+</head>
+<body>
+<div class="stage"><div class="deck" id="deck" role="region" aria-roledescription="slide deck" aria-label="Student Ergonomic Companion presentation">
+
+<section class="slide title-slide" aria-label="Slide 1: Title">
+  <div class="kicker">HCI Project · ENSIA · 2026/2027</div>
+  <h1>Student Ergonomic Companion</h1>
+  <p class="sub" style="font-size:24px;max-width:900px">A website and a companion mobile app that help students monitor and improve their study posture and daily ergonomic habits, with AR desk-setup checks, real-time posture feedback and guided stretches.</p>
+  <div class="team">
+    <div>Member 1 – Name</div><div>Member 2 – Name</div><div>Member 3 – Name</div>
+    <div>Member 4 – Name</div><div>Member 5 – Name</div><div>Member 6 – Name</div>
+  </div>
+  <p style="margin-top:24px;color:#e0f7f8;font-size:17px">Lab instructor: ________ · Group: ____</p>
+  <div class="footer"><span>Intelligent Systems Engineering Department</span><span>1</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 2: The problem">
+  <div class="kicker">The problem</div>
+  <h2>Students study in setups that hurt them, without knowing it</h2>
+  <p class="sub">Beds, plastic chairs, laptops on low desks. Our survey of 541 university students (2 questionnaire rounds):</p>
+  <div class="grid g4">
+    <div class="card"><div class="stat">90%</div><div class="stat-label">study slouched or lying down</div></div>
+    <div class="card"><div class="stat">57%</div><div class="stat-label">don't keep the screen at eye level</div></div>
+    <div class="card"><div class="stat">62%</div><div class="stat-label">moderate or worse eye strain</div></div>
+    <div class="card"><div class="stat">60%</div><div class="stat-label">moderate or worse back pain</div></div>
+  </div>
+  <div class="card" style="margin-top:22px;background:var(--brand-soft)"><p style="margin:0;font-size:21px"><strong>Problem statement:</strong> students get no clear, personal feedback on their study posture and workspace, so harmful habits go unnoticed until discomfort becomes frequent.</p></div>
+  <div class="footer"><span>Student Ergonomic Companion · Problem</span><span>2</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 3: Target audience">
+  <div class="kicker">Target audience</div>
+  <h2>Students first, and every student</h2>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Primary</h3><ul><li>University students who study for hours on a laptop, tablet or phone (6.2 h sitting a day on average)</li></ul>
+      <h3 style="margin-top:14px">Secondary</h3><ul><li>Middle and high school students (homework, baccalaureate revision)</li><li>Students with disabilities: low vision, colour blindness, RSI, screen-reader users</li><li>Arabic- and French-speaking students, including right-to-left readers</li></ul></div>
+    <div class="card"><h3>User types we design for</h3>
+      <table><tr><th>Type</th><th>Needs</th></tr>
+      <tr><td><strong>Novice</strong></td><td>Plain words, fast paths, free fixes</td></tr>
+      <tr><td><strong>Expert</strong></td><td>Measurements, reasons, control</td></tr>
+      <tr><td><strong>Younger student</strong></td><td>Short steps, school-specific tips</td></tr>
+      <tr><td><strong>Assistive tech</strong></td><td>WCAG 2.2 AA, voice, non-camera paths</td></tr></table>
+      <p style="margin-top:10px"><span class="pill">Not a medical device</span> General guidance; pain → see a professional.</p></div>
+  </div>
+  <div class="footer"><span>Student Ergonomic Companion · Audience</span><span>3</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 4: User research">
+  <div class="kicker">User research</div>
+  <h2>What students do, and why</h2>
+  <div class="row" style="margin-top:8px">
+    <div style="flex:1">
+      <table>
+        <tr><th>Method</th><th>Participants</th><th>Status</th></tr>
+        <tr><td>Online survey, 2 rounds</td><td>541</td><td class="good">Done</td></tr>
+        <tr><td>Semi-structured interviews</td><td>5–8</td><td>Team</td></tr>
+        <tr><td>Observation of study places</td><td>3–4</td><td>Team</td></tr>
+        <tr><td>Competitive review</td><td>7 products</td><td class="good">Done</td></tr>
+        <tr><td>Review of our previous prototype</td><td>20 issues</td><td class="good">Done</td></tr>
+      </table>
+      <p style="font-size:15px;margin-top:12px"><strong>Findings → features:</strong> screen below eye level → AR desk check · slouching → live posture check · no breaks → timer that ends in a stretch · no ergonomic chair → free fixes (books, towel, box)</p>
+      <div class="todo" style="margin-top:8px">Add 1–2 real interview quotes here.</div>
+    </div>
+    <img class="shot" style="width:520px" src="../assets/charts/survey-habits.png" alt="Bar chart of risky study habits among 541 students: 90% slouched or lying down, 80% no ergonomic chair, 57% screen not always at eye level.">
+  </div>
+  <div class="footer"><span>Student Ergonomic Companion · Research</span><span>4</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 5: Personas">
+  <div class="kicker">Personas</div>
+  <h2>Four students we design for</h2>
+  <div class="grid g4" style="margin-top:12px">
+    <div class="persona"><div class="role">Novice</div><div class="who">Amina, 19</div><q>"I only notice my neck when I close my laptop at midnight."</q><ul><li>Laptop flat on a low desk, studies in bed in exam weeks</li><li>Wants one free fix, in a minute</li><li>→ 5-minute AR desk check, one-tap habits</li></ul></div>
+    <div class="persona"><div class="role">Expert</div><div class="who">Yacine, 23</div><q>"Show me what you measured, then I'll trust the advice."</q><ul><li>Long coding sessions, back and wrist pain</li><li>Hates black boxes</li><li>→ measured values, editable results, tips with reasons</li></ul></div>
+    <div class="persona"><div class="role">Low vision · colour blind</div><div class="who">Lina, 17</div><q>"If it's red versus green, it doesn't exist for me."</q><ul><li>High school, kitchen-table studying</li><li>Uses 150–200% zoom</li><li>→ icon + word statuses, 150% reflow, school tips</li></ul></div>
+    <div class="persona"><div class="role">RSI · screen reader</div><div class="who">Karim, 25</div><q>"Every keystroke hurts. I'd rather listen."</q><ul><li>NVDA and TalkBack user</li><li>Needs quiet, labelled interfaces</li><li>→ spoken stretches, no-camera path, calm live regions</li></ul></div>
+  </div>
+  <div class="todo" style="margin-top:14px">Say which persona the team created by hand from interview data.</div>
+  <div class="footer"><span>Student Ergonomic Companion · Personas</span><span>5</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 6: UCD process and architecture">
+  <div class="kicker">User-centred design</div>
+  <h2>Process and information architecture</h2>
+  <p class="sub">ISO 9241-210 cycle: round 0 (our previous prototype) → round 1 (this build) → round 2 (after usability tests)</p>
+  <div class="grid g2">
+<pre>WEBSITE (8 pages)
+Home
+ ├ AR desk check: Prepare → Scan → Checklist → Report
+ ├ Real-time posture check
+ ├ Guided stretches (5 routines, 11 stretches)
+ ├ Habits & breaks (timer, week grid, tips)
+ ├ Help & FAQ
+ └ Accessibility · Privacy
+Global: skip link · EN/FR/AR · Alt+A panel · menu</pre>
+<pre>APP (11 screens + onboarding)
+Tabs: Home │ Habits │ Coach │ AR check │ Settings
+ Home → Check-in → Results (body map)
+      → Ask Ergo (assistant)
+ Habits → today · week · streaks · tips · badges
+ Coach → focus timer → stretch routines
+ AR check → Posture │ Desk setup │ Phone angle
+ Settings → language · school level · display
+            · voice · reminders · data</pre>
+  </div>
+  <p style="font-size:16px;margin-top:14px">Shared engines (<code>shared/</code>): AR desk check, posture, stretches, habits and tips, so both products behave the same way.</p>
+  <div class="footer"><span>Student Ergonomic Companion · Process</span><span>6</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 7: Heuristic evaluation">
+  <div class="kicker">Heuristics and evaluation</div>
+  <h2>From 20 problems in the old prototype to 0 axe failures</h2>
+  <div class="row" style="margin-top:8px">
+    <div style="flex:1">
+      <table>
+        <tr><th>Heuristic</th><th>Problem found</th><th>Fix</th></tr>
+        <tr><td>H1</td><td>Old: no progress shown, no mobile menu</td><td>Step indicator, progress bars, menu</td></tr>
+        <tr><td>H3</td><td>Old: Back erased the user's work</td><td>Back keeps answers; camera results editable</td></tr>
+        <tr><td>H6</td><td>Old: hover-only help</td><td>Visible choices and help</td></tr>
+        <tr><td>4.1.3</td><td>New: live camera status flooded screen readers</td><td>Announce only on change</td></tr>
+        <tr><td>1.4.10</td><td>New: 5 app screens scrolled sideways at 150% text</td><td>Fluid grids, reflow test</td></tr>
+        <tr><td>H10</td><td>New: desk tips hid all other tips</td><td>Round-robin tips with reasons</td></tr>
+      </table>
+    </div>
+    <img class="shot" style="width:470px" src="../assets/charts/axe-audit.png" alt="Bar chart: previous prototype 78 failing elements; companion website 0 across 17 states; companion app 0 across 20 states.">
+  </div>
+  <div class="footer"><span>Student Ergonomic Companion · Heuristics</span><span>7</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 8: Usability testing">
+  <div class="kicker">Usability testing</div>
+  <h2>Moderated think-aloud tests, two rounds</h2>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h3>Plan</h3><ul><li>Novices, experts, school students, assistive-technology users</li><li>13 tasks: desk check (with and without camera), correct a measurement, stretch break, accessibility panel, check-in, habits, timer, posture, language, assistant</li><li>Metrics: success, time, errors, SEQ, SUS, trust in the camera</li></ul></div>
+    <div class="card"><h3>Results</h3><div class="todo">Fill with your real session data (run <code>python docs/testing/analyze_results.py</code>) and add the SUS chart and the top 3 issues + changes.</div></div>
+  </div>
+  <div class="footer"><span>Student Ergonomic Companion · Usability</span><span>8</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 9: Accessibility tools">
+  <div class="kicker">Accessibility</div>
+  <h2>WCAG 2.2 AA, measured</h2>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h3>Tools</h3><ul>
+      <li><strong>axe-core 4.10</strong>: 37 pages and states, <span class="good">0 failing elements</span></li>
+      <li><strong>Contrast script</strong>: 41 colour pairs, <span class="good">0 failing</span></li>
+      <li><strong>Reflow tests</strong>: 150% text on every page and screen</li>
+      <li><strong>i18n checker</strong>: every string in EN/FR/AR</li>
+      <li>Lighthouse, WAVE, NVDA, TalkBack, vision-deficiency emulation <span class="pill">team</span></li></ul></div>
+    <div class="card"><h3>For people with disabilities</h3><ul>
+      <li>Low vision: 150% text, high contrast, readable font</li>
+      <li>Colour blindness: icon + word, Okabe-Ito palette</li>
+      <li>Blind: desk check without camera, spoken steps, quiet live regions</li>
+      <li>RSI and motor: keyboard only, large targets, pausable timers</li>
+      <li>Vestibular: figures freeze on the key pose</li></ul></div>
+  </div>
+  <div class="footer"><span>Student Ergonomic Companion · Accessibility</span><span>9</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 10: Website prototype">
+  <div class="kicker">Prototype · Website</div>
+  <h2>Check your desk, watch your posture, stretch</h2>
+  <div class="grid g3" style="margin-top:10px">
+    <img class="shot" src="../assets/screenshots/website/01-home.png" alt="Website home page with the hero illustration of an ideal study setup and AR guides.">
+    <img class="shot" src="../assets/screenshots/website/08-desk-report.png" alt="Desk report with a score ring, the fixes ranked worst first and every check with its status." style="object-fit:cover;object-position:top;height:248px;width:100%">
+    <img class="shot" src="../assets/screenshots/website/11-stretch-player.png" alt="Stretch player showing an animated figure, the instructions and a countdown.">
+  </div>
+  <p style="font-size:16px;margin-top:14px">8 pages · AR desk check in 4 steps · posture check · 5 routines · habits, timer and tips · EN/FR/AR · Alt+A accessibility panel</p>
+  <div class="footer"><span>Student Ergonomic Companion · Website demo</span><span>10</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 11: Mobile app prototype">
+  <div class="kicker">Prototype · App</div>
+  <h2>A daily companion in your pocket</h2>
+  <div class="row" style="justify-content:space-between;margin-top:4px">
+    <img class="phone" src="../assets/screenshots/app/20-home-demo.png" alt="App home: Ergo Score, today's habits and quick actions.">
+    <img class="phone" src="../assets/screenshots/app/21-habits-demo.png" alt="Habits screen: today's checklist with streaks.">
+    <img class="phone" src="../assets/screenshots/app/12-stretch-routine.png" alt="Stretch routine: animated neck-tilt figure and countdown.">
+    <img class="phone" src="../assets/screenshots/app/16-desk-report.png" alt="Desk report in the app with score and top fixes.">
+  </div>
+  <div class="footer"><span>Student Ergonomic Companion · App demo</span><span>11</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 12: Advanced features">
+  <div class="kicker">Advanced features</div>
+  <h2>Augmented reality, on the device</h2>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card"><h3>AR desk-setup check</h3><p>MediaPipe pose landmarks → distance from the eye spacing, screen height from the eye angle, shoulders, light. Overlay: eye line, top-of-screen line, distance gauge. Every value editable.</p></div>
+    <div class="card"><h3>Real-time posture</h3><p>Calibrate on your own upright posture; slouch, tilt or lean-in → red skeleton, sound, voice, vibration. Phone-angle "text neck" check without a camera.</p></div>
+    <div class="card"><h3>Guided visuals and tips</h3><p>Animated stretch figures with voice; habits ticked by timers and routines; personalised tips that say why; school-level adaptation.</p></div>
+  </div>
+  <p style="font-size:16px;margin-top:14px"><span class="pill">Privacy</span> No frame leaves the device, nothing is recorded, no account.</p>
+  <div class="footer"><span>Student Ergonomic Companion · Advanced features</span><span>12</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 13: Reflection">
+  <div class="kicker">Reflection</div>
+  <h2>What we learned</h2>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card"><h3>Most challenging</h3><p>Getting trustworthy desk measurements from one front camera, and making live camera feedback accessible.</p></div>
+    <div class="card"><h3>Heuristics prioritised</h3><p>H1 status, H3 control (edit any measurement), H6 recognition, H10 help; WCAG 2.2 AA throughout.</p></div>
+    <div class="card"><h3>Key changes from testing</h3><p>Quiet live regions; reflow fixes on 5 screens; mixed tips; assistant fixed in FR/AR.</p><div class="todo" style="margin-top:8px">Add the top changes from your sessions.</div></div>
+  </div>
+  <div class="footer"><span>Student Ergonomic Companion · Reflection</span><span>13</span></div>
+</section>
+
+<section class="slide" aria-label="Slide 14: AI tools">
+  <div class="kicker">Use of AI tools</div>
+  <h2>AI drafted, tools and people verified</h2>
+  <table style="margin-top:10px">
+    <tr><th>Tool</th><th>Purpose</th><th>How we checked it</th></tr>
+    <tr><td>Claude Code</td><td>Reviewing the old prototype, coding the website, app and shared engines, drafting text, personas and docs</td><td>42 unit checks, end-to-end tests, axe-core, contrast and i18n scripts; native-speaker proofreading <span class="pill">team</span></td></tr>
+    <tr><td>MediaPipe Pose</td><td>On-device pose landmarks for the AR checks</td><td>Unit tests with synthetic landmarks; real-face tests <span class="pill">team</span></td></tr>
+    <tr><td><em>Add your tools</em></td><td></td><td></td></tr>
+  </table>
+  <p style="font-size:16px;margin-top:12px">No invented data: test results, quotes and names come only from the team.</p>
+  <div class="footer"><span>Student Ergonomic Companion · AI tools</span><span>14</span></div>
+</section>
+
+<section class="slide title-slide" aria-label="Slide 15: Thank you">
+  <div class="kicker">Student Ergonomic Companion</div>
+  <h1>Thank you</h1>
+  <p class="sub" style="font-size:24px">Study longer. Ache less.</p>
+  <div class="footer"><span>HCI Project · ENSIA · 2026/2027</span><span>15</span></div>
+</section>
+
+</div></div>
+<div class="controls"><button type="button" id="prev" aria-label="Previous slide">←</button><button type="button" id="next" aria-label="Next slide">→</button><button type="button" id="full">Full screen (F)</button></div>
+<script>
+  (function () {
+    var slides = Array.prototype.slice.call(document.querySelectorAll('section.slide'));
+    var i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+    function show(n) {
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach(function (s, k) { s.classList.toggle('active', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
+      history.replaceState(null, '', '#' + (i + 1));
+    }
+    function fit() {
+      var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720) * 0.96;
+      document.getElementById('deck').style.transform = 'scale(' + s + ')';
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1); }
+      if (e.key === 'f' || e.key === 'F') { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+    });
+    document.getElementById('prev').onclick = function () { show(i - 1); };
+    document.getElementById('next').onclick = function () { show(i + 1); };
+    document.getElementById('full').onclick = function () { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); };
+    window.addEventListener('resize', fit);
+    fit(); show(i);
+  })();
+</script>
+</body>
+</html>
