@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help and FAQ · Student Ergonomic Companion</title>
+  <meta name="description" content="How to use Student Ergonomic Companion: getting started, the camera features, keyboard shortcuts and frequently asked questions.">
+  <meta name="theme-color" content="#0b6b73">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/prefs.js"></script>
+</head>
+<body data-page="help" data-title="title.help">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow" data-i18n="help.eyebrow">Help</p>
+        <h1 data-i18n="help.title">Help and frequently asked questions</h1>
+        <p class="lead" data-i18n="help.lead">Everything you need to get started, use the camera features and find your way around with a keyboard or a screen reader.</p>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="start-title">
+      <div class="container">
+        <h2 id="start-title" data-i18n="help.start">Getting started</h2>
+        <ol class="steps">
+          <li><h3 data-i18n="help.start1.t">Check your desk</h3><p class="muted" data-i18n="help.start1.b">Open the desk check and follow the four steps. It takes about five minutes.</p><a href="desk-check.html" data-i18n="nav.desk">Desk check</a></li>
+          <li><h3 data-i18n="help.start2.t">Fix one thing today</h3><p class="muted" data-i18n="help.start2.b">Start with the first item in your report. Most fixes cost nothing: books, a towel, a box.</p></li>
+          <li><h3 data-i18n="help.start3.t">Make it a routine</h3><p class="muted" data-i18n="help.start3.b">Start a focus timer when you study, do the stretch break when it rings, and tick your habits.</p><a href="habits.html" data-i18n="hab.eyebrow">Habits and breaks</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="meaning-title">
+      <div class="container">
+        <h2 id="meaning-title" data-i18n="help.meaning">What the results mean</h2>
+        <div class="grid grid-4">
+          <div class="card"><span class="chip chip-ok"><span data-icon="ok" data-icon-class="icon-sm"></span><span data-i18n="status.ok">Good</span></span><p class="muted" style="margin-top:0.75rem" data-i18n="help.m.ok">This part of your setup is fine. Keep it.</p></div>
+          <div class="card"><span class="chip chip-warn"><span data-icon="warn" data-icon-class="icon-sm"></span><span data-i18n="status.warn">Could improve</span></span><p class="muted" style="margin-top:0.75rem" data-i18n="help.m.warn">Not harmful right away, but worth changing when you can.</p></div>
+          <div class="card"><span class="chip chip-bad"><span data-icon="stop" data-icon-class="icon-sm"></span><span data-i18n="status.bad">Fix this</span></span><p class="muted" style="margin-top:0.75rem" data-i18n="help.m.bad">Likely to cause discomfort over long study days. Fix it first.</p></div>
+          <div class="card"><span class="chip chip-na"><span data-icon="minusCircle" data-icon-class="icon-sm"></span><span data-i18n="status.na">Not checked</span></span><p class="muted" style="margin-top:0.75rem" data-i18n="help.m.na">You skipped the question or the camera could not measure it.</p></div>
+        </div>
+        <p class="small muted" style="margin-top:1rem" data-i18n="help.m.note">Each result always shows an icon and a word, so you never need to rely on colour.</p>
+      </div>
+    </section>
+
+    <section class="section-tight faq" aria-labelledby="faq-title">
+      <div class="container prose" style="max-width:52rem">
+        <h2 id="faq-title" data-i18n="help.faq">Frequently asked questions</h2>
+        <details><summary data-i18n="help.q1">Is this a medical tool?</summary><div><p data-i18n="help.a1">No. It gives general ergonomic guidance based on well-known recommendations and our student survey. It does not diagnose anything. If you have pain, numbness or tingling that lasts, see a doctor or your school or university health service.</p></div></details>
+        <details><summary data-i18n="help.q2">Is my camera video recorded or sent anywhere?</summary><div><p data-i18n="help.a2">No. The video is analysed frame by frame inside your browser and then thrown away. Nothing is recorded, stored or uploaded. Only the pose model itself is downloaded once from a public server.</p></div></details>
+        <details><summary data-i18n="help.q3">Why does the desk check ask me to set my screen upright?</summary><div><p data-i18n="help.a3">The camera sits at the top of the screen. When the screen is upright, the camera looks straight ahead, so the angle to your eyes tells us how high the screen is compared with your eyes. Put the screen back afterwards if you like.</p></div></details>
+        <details><summary data-i18n="help.q4">How accurate are the camera measurements?</summary><div><p data-i18n="help.a4">They are estimates. Distance is calculated from the space between your eyes and is usually within about 20%. That is why every measurement can be corrected in the checklist before you see your report.</p></div></details>
+        <details><summary data-i18n="help.q5">The camera does not start. What can I do?</summary><div><p data-i18n="help.a5">Allow the camera when the browser asks (look for the camera icon in the address bar). Close other apps that use the camera. The page must be opened over https or from localhost. If it still fails, use the checklist without the camera.</p></div></details>
+        <details><summary data-i18n="help.q6">Can I use it without a camera?</summary><div><p data-i18n="help.a6">Yes. The desk check has a "No camera" option that asks the same things as questions, and the stretches, timer, habits and tips never use the camera.</p></div></details>
+        <details><summary data-i18n="help.q7">Do the website and the app share my data?</summary><div><p data-i18n="help.a7">On the same device and browser, yes: your habits, your school level and your last desk check are shared. Nothing is synchronised between devices, because nothing leaves your device.</p></div></details>
+        <details><summary data-i18n="help.q8">I am in middle or high school. Is it for me?</summary><div><p data-i18n="help.a8">Yes. Choose your school level on the Habits page and the tips adapt, for example about carrying your school bag and keeping homework sessions short.</p></div></details>
+        <details><summary data-i18n="help.q9">How do I use it with a keyboard or a screen reader?</summary><div><p data-i18n="help.a9">Every feature works with the keyboard. Results are announced, the stretch player can read each step aloud, and the accessibility panel (Alt+A) lets you enlarge text, raise contrast and reduce motion.</p></div></details>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="keys-title">
+      <div class="container" style="max-width:52rem">
+        <h2 id="keys-title" data-i18n="help.keys">Keyboard shortcuts</h2>
+        <div class="table-wrap">
+          <table class="compare">
+            <caption class="sr-only" data-i18n="help.keys">Keyboard shortcuts</caption>
+            <thead><tr><th scope="col" data-i18n="help.k.key">Key</th><th scope="col" data-i18n="help.k.action">Action</th></tr></thead>
+            <tbody>
+              <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td data-i18n="help.k.tab">Move to the next or previous control</td></tr>
+              <tr><td><kbd>Enter</kbd> / <kbd>Space</kbd></td><td data-i18n="help.k.enter">Press a button, tick a habit, choose an answer</td></tr>
+              <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td data-i18n="help.k.arrows">Move between the answers of a question</td></tr>
+              <tr><td><kbd>Alt</kbd> + <kbd>A</kbd></td><td data-i18n="help.k.alta">Open or close the accessibility panel</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td data-i18n="help.k.esc">Close a panel, a menu or the stretch player</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top:1rem" data-i18n="help.contact">Still stuck? Contact the project team through your course page. We read every message.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/content.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

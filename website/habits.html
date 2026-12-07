@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habits and breaks · Student Ergonomic Companion</title>
+  <meta name="description" content="Track seven healthy study habits, use a focus timer that reminds you to take stretch breaks, and get tips chosen for you.">
+  <meta name="theme-color" content="#0b6b73">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../shared/figures.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/prefs.js"></script>
+</head>
+<body data-page="habits" data-title="title.habits">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow" data-i18n="hab.eyebrow">Habits and breaks</p>
+        <h1 data-i18n="hab.title">Small daily habits, big difference</h1>
+        <p class="lead" data-i18n="hab.lead">Tick off seven healthy study habits, let the focus timer remind you to move, and read tips chosen for you.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container two-col">
+        <div class="card" aria-labelledby="today-title">
+          <div class="row" style="justify-content:space-between">
+            <h2 id="today-title" style="font-size:1.375rem;margin:0" data-i18n="hab.today">Today's habits</h2>
+            <span class="tag brand" id="today-count"></span>
+          </div>
+          <p class="small muted" style="margin:0.5rem 0 1rem" data-i18n="hab.todayHint">Press a habit to mark it done. Press again to undo.</p>
+          <ul class="habit-list" id="habit-list"></ul>
+          <p class="small muted" style="margin-top:0.75rem" id="habit-auto"></p>
+          <h3 style="margin-top:1.5rem" data-i18n="hab.week">Your week</h3>
+          <div class="table-wrap"><table class="week" id="week"></table></div>
+        </div>
+
+        <div class="stack">
+          <div class="card center" aria-labelledby="timer-title">
+            <h2 id="timer-title" style="font-size:1.375rem" data-i18n="hab.timer">Focus timer and break reminders</h2>
+            <p class="small muted" id="timer-phase"></p>
+            <div class="seg" role="group" id="presets" data-i18n-attr="aria-label:hab.length" aria-label="Session length"></div>
+            <div class="timer">
+              <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="90" fill="none" stroke-width="12"/><circle class="bar" id="timer-bar" cx="100" cy="100" r="90" fill="none" stroke-width="12" stroke-dasharray="565.49" stroke-dashoffset="0"/></svg>
+              <div class="readout"><div><strong id="timer-clock" role="timer" aria-live="off">25:00</strong><div class="small muted" data-i18n="hab.left">left</div></div></div>
+            </div>
+            <div class="row" style="justify-content:center" id="timer-controls"></div>
+            <p class="small muted" style="margin-top:1rem" data-i18n="hab.timerHint">When a focus block ends you get a sound, a notification if you allow it, and a 2-minute stretch break.</p>
+            <button type="button" class="btn btn-ghost btn-sm" id="notify-btn" data-i18n="hab.notify">Allow notifications</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="tips-title">
+      <div class="container">
+        <div class="card">
+          <h2 id="tips-title" style="font-size:1.375rem" data-i18n="hab.tips">Tips for you</h2>
+          <fieldset class="question" style="margin-bottom:1.25rem">
+            <legend data-i18n="aud.q">Which describes you best?</legend>
+            <div class="choices" id="audience"></div>
+          </fieldset>
+          <ul class="tip-list" id="tip-list" aria-live="polite"></ul>
+          <div id="tip-note"></div>
+        </div>
+        <div class="row" style="margin-top:1.5rem;justify-content:space-between">
+          <p class="small muted" style="margin:0" data-i18n="hab.stored">Your habits are stored only in this browser.</p>
+          <button type="button" class="btn btn-danger btn-sm" id="reset-habits" data-i18n="hab.reset">Clear my habit history</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/content.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/site.js"></script>
+  <script src="../shared/habits.js"></script>
+  <script src="js/pages/habits.js"></script>
+</body>
+</html>

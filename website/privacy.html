@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Student Ergonomic Companion</title>
+  <meta name="description" content="Student Ergonomic Companion keeps your data on your device. The camera is processed locally and never recorded.">
+  <meta name="theme-color" content="#0b6b73">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/prefs.js"></script>
+</head>
+<body data-page="privacy" data-title="title.privacy">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow" data-i18n="priv.eyebrow">Privacy</p>
+        <h1 data-i18n="priv.title">Your data stays on your device</h1>
+        <p class="lead" data-i18n="priv.lead">No account, no tracking, no advertising. Here is exactly what is stored and where.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container prose">
+        <h2 data-i18n="priv.camera">The camera</h2>
+        <p data-i18n="priv.camera.b">The desk check and the posture check analyse the video inside your browser. Frames are never recorded, saved or uploaded. Only numbers such as an estimated distance are kept, and only for your report.</p>
+        <h2 data-i18n="priv.stored">What is stored</h2>
+        <p data-i18n="priv.stored.b">Your display settings, your habit ticks, your school level, your last desk report and your timer are saved in your browser's local storage on this device. They are not sent to us or to anyone else.</p>
+        <h2 data-i18n="priv.third">Third-party downloads</h2>
+        <p data-i18n="priv.third.b">Fonts are loaded from Google Fonts and the pose model from jsDelivr and Google storage. Like any website, these servers can see your IP address when your browser downloads the files. We use no analytics and no cookies.</p>
+        <h2 data-i18n="priv.delete">Delete your data</h2>
+        <p data-i18n="priv.delete.b">The button below removes everything the website and the app saved in this browser.</p>
+        <button type="button" class="btn btn-danger" id="wipe"><span data-icon="trash"></span><span data-i18n="priv.wipe">Delete all my data on this device</span></button>
+        <p class="small muted" style="margin-top:2rem" data-i18n="priv.date">Last updated: December 2026.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/content.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    document.getElementById('wipe').addEventListener('click', function () {
+      if (!window.confirm(Site.t('priv.confirm'))) return;
+      try {
+        Object.keys(localStorage).filter(function (k) { return k.indexOf('sec.') === 0; }).forEach(function (k) { localStorage.removeItem(k); });
+      } catch (e) { /* storage unavailable */ }
+      Site.toast(Site.t('priv.done'));
+    });
+  </script>
+</body>
+</html>

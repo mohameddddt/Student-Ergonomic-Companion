@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessibility statement · Student Ergonomic Companion</title>
+  <meta name="description" content="How Student Ergonomic Companion meets WCAG 2.2 level AA, how we tested it, and its known limitations.">
+  <meta name="theme-color" content="#0b6b73">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/prefs.js"></script>
+</head>
+<body data-page="accessibility" data-title="title.a11y">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow" data-i18n="acc.eyebrow">Accessibility</p>
+        <h1 data-i18n="acc.title">Accessibility statement</h1>
+        <p class="lead" data-i18n="acc.lead">We want every student to be able to use the companion, whatever their abilities, devices or language.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container prose">
+        <h2 data-i18n="acc.std">Our standard</h2>
+        <p data-i18n="acc.std.b">The website and the app aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+
+        <h2 data-i18n="acc.features">What you can do</h2>
+        <ul>
+          <li data-i18n="acc.f1">Make text up to 150% larger without horizontal scrolling, and use browser zoom up to 200%.</li>
+          <li data-i18n="acc.f2">Switch to dark mode, high contrast, a colour-blind safe palette, a font designed for readability, underlined links and reduced motion (Alt+A).</li>
+          <li data-i18n="acc.f3">Use every feature with a keyboard only, with a visible focus indicator and a "Skip to main content" link.</li>
+          <li data-i18n="acc.f4">Use a screen reader: pages have landmarks and headings, controls are labelled, and results and timers are announced without flooding you.</li>
+          <li data-i18n="acc.f5">Hear stretch instructions, alerts and your desk report read aloud.</li>
+          <li data-i18n="acc.f6">Use the camera features or their non-camera alternatives (checklist, phone-angle check in the app).</li>
+          <li data-i18n="acc.f7">Read everything in English, French or Arabic, with a right-to-left layout for Arabic.</li>
+        </ul>
+
+        <h2 data-i18n="acc.tested">How we tested</h2>
+        <ul>
+          <li data-i18n="acc.t1">Automated audits of every page and app screen with axe-core (WCAG 2.2 A and AA rules).</li>
+          <li data-i18n="acc.t2">A contrast script that checks every text and background colour pair in all themes.</li>
+          <li data-i18n="acc.t3">Automated keyboard, reflow (150% text) and right-to-left tests in a headless browser.</li>
+          <li data-i18n="acc.t4">Manual checks with NVDA, TalkBack and colour-vision deficiency emulation, and usability sessions that include assistive-technology users.</li>
+        </ul>
+
+        <h2 data-i18n="acc.limits">Known limitations</h2>
+        <ul>
+          <li data-i18n="acc.l1">The camera features need a camera, good light and a recent browser. They give estimates and cannot replace a professional assessment.</li>
+          <li data-i18n="acc.l2">Reading aloud uses your device's voices; an Arabic voice may need to be installed.</li>
+          <li data-i18n="acc.l3">The pose model is downloaded from a public server the first time, so the camera features need an internet connection once.</li>
+        </ul>
+
+        <h2 data-i18n="acc.contact">Tell us about a problem</h2>
+        <p data-i18n="acc.contact.b">If something is hard to use, please tell the project team through the course page. Say which page, what you tried and which device or assistive technology you use.</p>
+        <p class="small muted" data-i18n="acc.date">Statement prepared in December 2026 for the HCI course project.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/content.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

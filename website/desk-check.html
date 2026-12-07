@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AR desk-setup check · Student Ergonomic Companion</title>
+  <meta name="description" content="Check your study setup in 5 minutes: your webcam measures screen distance, screen height, shoulder level and lighting, and a short checklist covers the rest.">
+  <meta name="theme-color" content="#0b6b73">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../shared/figures.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/prefs.js"></script>
+</head>
+<body data-page="desk" data-title="title.desk">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow" data-i18n="desk.eyebrow">AR desk-setup check</p>
+        <h1 data-i18n="desk.title">Check your study setup in 5 minutes</h1>
+        <p class="lead" data-i18n="desk.lead">Your webcam measures how far and how high your screen is, your shoulder level and your lighting. A short checklist covers what the camera cannot see. Nothing is recorded or uploaded.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <ol class="stepper" id="stepper" data-i18n-attr="aria-label:desk.steps" aria-label="Desk check steps">
+          <li data-step="1"><span class="n" aria-hidden="true">1</span><span data-i18n="desk.s1">Prepare</span></li>
+          <li data-step="2"><span class="n" aria-hidden="true">2</span><span data-i18n="desk.s2">AR scan</span></li>
+          <li data-step="3"><span class="n" aria-hidden="true">3</span><span data-i18n="desk.s3">Checklist</span></li>
+          <li data-step="4"><span class="n" aria-hidden="true">4</span><span data-i18n="desk.s4">Your report</span></li>
+        </ol>
+
+        <!-- Step 1 -->
+        <div class="panel" id="step-1">
+          <div class="two-col">
+            <div class="card">
+              <h2 tabindex="-1" data-i18n="desk.prep.title">Before you start</h2>
+              <ol class="stack" style="margin:0 0 1.25rem">
+                <li data-i18n="desk.prep.1">Sit where you usually study, the way you usually sit.</li>
+                <li data-i18n="desk.prep.2">Leave the laptop or screen where you normally keep it.</li>
+                <li data-i18n="desk.prep.3">For the measurement, set the screen upright (not tilted back) so the camera looks straight ahead.</li>
+                <li data-i18n="desk.prep.4">Face the camera in good light, with your head and shoulders visible.</li>
+              </ol>
+              <div class="notice" style="margin-bottom:1.25rem"><span data-icon="shield"></span><p data-i18n="desk.prep.privacy">The video is analysed in your browser and is never recorded or sent anywhere. The pose model (about 6 MB) downloads the first time.</p></div>
+              <div class="row">
+                <button type="button" class="btn btn-primary" id="start-scan"><span data-icon="camera"></span><span data-i18n="desk.prep.start">Start the AR scan</span></button>
+                <button type="button" class="btn btn-secondary" id="skip-scan" data-i18n="desk.prep.skip">No camera? Answer questions instead</button>
+              </div>
+            </div>
+            <figure class="card" style="margin:0">
+              <img src="assets/setup-guide.svg" width="640" height="440" alt="" style="border-radius:1rem">
+              <figcaption>
+                <h3 style="margin-top:1rem" data-i18n="desk.ideal.title">The ideal setup</h3>
+                <ol class="small" style="margin:0">
+                  <li data-i18n="desk.ideal.1">Top of the screen at eye level</li>
+                  <li data-i18n="desk.ideal.2">Screen about an arm's length away (50–75 cm)</li>
+                  <li data-i18n="desk.ideal.3">Elbows at 90° with a separate keyboard</li>
+                  <li data-i18n="desk.ideal.4">Lower back supported</li>
+                  <li data-i18n="desk.ideal.5">Feet flat on the floor or a footrest</li>
+                  <li data-i18n="desk.ideal.6">Light from the side, no glare</li>
+                </ol>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="panel" id="step-2" hidden>
+          <div class="two-col">
+            <div>
+              <h2 tabindex="-1" data-i18n="desk.scan.title">AR scan</h2>
+              <div class="camera">
+                <video id="dk-video" playsinline muted></video>
+                <canvas id="dk-canvas"></canvas>
+                <div class="placeholder" id="dk-placeholder"><div><span data-icon="camera"></span><p data-i18n="desk.scan.waiting">Waiting for the camera…</p></div></div>
+                <div class="status top" id="dk-status" role="status" hidden></div>
+              </div>
+              <div style="margin-top:0.75rem">
+                <p class="small muted" id="dk-progress-label" data-i18n="desk.scan.progress">Measurement progress</p>
+                <div class="progress" role="progressbar" aria-labelledby="dk-progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="dk-progress"><span></span></div>
+              </div>
+              <div class="row" style="margin-top:1rem">
+                <button type="button" class="btn btn-primary" id="to-checklist"><span data-i18n="desk.scan.next">Continue to the checklist</span><span data-icon="next" data-icon-class="icon-sm flip"></span></button>
+                <button type="button" class="btn btn-secondary" id="remeasure" data-i18n="desk.scan.again">Measure again</button>
+                <button type="button" class="btn btn-ghost" id="scan-back" data-i18n="common.back">Back</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3 data-i18n="desk.scan.live">Live measurements</h3>
+              <ul class="live-list" id="dk-live"></ul>
+              <p class="small muted" style="margin-top:1rem" data-i18n="desk.scan.note">Camera estimates can be off by about 20%. You can correct any of them in the next step.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="panel" id="step-3" hidden>
+          <form class="card" id="dk-form" novalidate>
+            <h2 tabindex="-1" data-i18n="desk.list.title">A few questions</h2>
+            <p class="muted" data-i18n="desk.list.lead">Answer for the place where you study most. Answers measured by the camera are already selected; change them if they look wrong.</p>
+            <div id="dk-questions"></div>
+            <p class="small" id="dk-form-error" role="alert" style="color:var(--bad);font-weight:600"></p>
+            <div class="row">
+              <button type="submit" class="btn btn-primary" data-i18n="desk.list.submit">See my report</button>
+              <button type="button" class="btn btn-ghost" id="list-back" data-i18n="common.back">Back</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="panel" id="step-4" hidden>
+          <div id="dk-report"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/content.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/site.js"></script>
+  <script src="../shared/habits.js"></script>
+  <script src="../shared/pose.js"></script>
+  <script src="../shared/deskcheck.js"></script>
+  <script src="js/pages/desk-check.js"></script>
+</body>
+</html>

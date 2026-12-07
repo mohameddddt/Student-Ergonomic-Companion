@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Ergonomic Companion</title>
+  <meta name="description" content="Student Ergonomic Companion helps students check their desk setup with augmented reality, watch their posture, take guided stretch breaks and build healthy study habits.">
+  <meta name="theme-color" content="#0b6b73">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../shared/figures.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/prefs.js"></script>
+</head>
+<body data-page="home" data-title="title.home">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="home.eyebrow">For middle school, high school and university students</p>
+          <h1 id="hero-title" data-i18n-html="home.title">Study longer. <span>Ache less.</span></h1>
+          <p class="lead" data-i18n="home.lead">Student Ergonomic Companion checks your desk with augmented reality, watches your posture while you study, guides your stretch breaks and helps you build healthy habits, on the web and on your phone.</p>
+          <div class="row">
+            <a class="btn btn-primary" href="desk-check.html"><span data-icon="scan"></span><span data-i18n="home.cta">Check my desk setup</span></a>
+            <a class="btn btn-secondary" href="../app/index.html"><span data-icon="phone"></span><span data-i18n="home.ctaApp">Open the mobile app</span></a>
+          </div>
+          <ul class="trust">
+            <li><span data-icon="lock" data-icon-class="icon-sm"></span><span data-i18n="home.trust1">No account needed</span></li>
+            <li><span data-icon="shield" data-icon-class="icon-sm"></span><span data-i18n="home.trust2">Camera stays on your device</span></li>
+            <li><span data-icon="globe" data-icon-class="icon-sm"></span><span>English · Français · العربية</span></li>
+            <li><span data-icon="a11y" data-icon-class="icon-sm"></span><span data-i18n="home.trust4">Built to WCAG 2.2 AA</span></li>
+          </ul>
+        </div>
+        <figure class="hero-art" style="margin:0">
+          <img src="assets/hero-desk.svg" width="640" height="440" data-i18n-attr="alt:home.heroAlt" alt="Illustration of a student at a well set-up desk. Augmented-reality guides show the eyes level with the top of a raised laptop screen about 50 to 75 cm away, elbows at 90 degrees, a cushion supporting the lower back and feet flat on the floor.">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="problem-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="home.problem.eyebrow">The problem</p>
+        <h2 id="problem-title" data-i18n="home.problem.title">Studying hurts more students than you think</h2>
+        <p class="lead" data-i18n="home.problem.lead">Beds, plastic chairs and laptops on low desks: most study setups were never designed for long hours. The discomfort builds up slowly, so students rarely know which habit causes it.</p>
+        <div class="stat-grid" style="margin-top:2rem">
+          <div class="stat"><strong>90%</strong><div class="meter" aria-hidden="true"><span style="width:90%"></span></div><span data-i18n="home.stat1">study slouched or lying down</span></div>
+          <div class="stat"><strong>62%</strong><div class="meter" aria-hidden="true"><span style="width:62%"></span></div><span data-i18n="home.stat2">have moderate or worse eye strain</span></div>
+          <div class="stat"><strong>60%</strong><div class="meter" aria-hidden="true"><span style="width:60%"></span></div><span data-i18n="home.stat3">have moderate or worse back pain</span></div>
+          <div class="stat"><strong>57%</strong><div class="meter" aria-hidden="true"><span style="width:57%"></span></div><span data-i18n="home.stat4">don't always keep their screen at eye level</span></div>
+        </div>
+        <p class="source" data-i18n="home.source">Source: our survey of 541 university students (two questionnaire rounds, self-reported).</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="features-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="home.features.eyebrow">What it does</p>
+        <h2 id="features-title" data-i18n="home.features.title">Everything you need at your desk</h2>
+        <div class="grid grid-3" style="margin-top:2rem">
+          <a class="card card-link" href="desk-check.html">
+            <span class="bubble" data-icon="scan"></span>
+            <h3 data-i18n="home.f1.t">AR desk-setup check</h3>
+            <p class="muted" data-i18n="home.f1.b">Your webcam measures your screen distance and height, your shoulder level and your lighting, then tells you what to fix first.</p>
+            <span class="more"><span data-i18n="home.f1.more">Check my desk</span><span data-icon="arrow" data-icon-class="icon-sm flip"></span></span>
+          </a>
+          <a class="card card-link" href="posture.html">
+            <span class="bubble" data-icon="camera"></span>
+            <h3 data-i18n="home.f2.t">Real-time posture check</h3>
+            <p class="muted" data-i18n="home.f2.b">A live augmented-reality skeleton warns you when you slouch, lean in or tilt, with a banner, a sound or a voice.</p>
+            <span class="more"><span data-i18n="home.f2.more">Watch my posture</span><span data-icon="arrow" data-icon-class="icon-sm flip"></span></span>
+          </a>
+          <a class="card card-link" href="stretches.html">
+            <span class="bubble" data-icon="stretch"></span>
+            <h3 data-i18n="home.f3.t">Guided stretching visuals</h3>
+            <p class="muted" data-i18n="home.f3.b">Animated routines for your neck, shoulders, back, wrists and eyes, with a timer and optional voice guidance.</p>
+            <span class="more"><span data-i18n="home.f3.more">Start stretching</span><span data-icon="arrow" data-icon-class="icon-sm flip"></span></span>
+          </a>
+          <a class="card card-link" href="habits.html">
+            <span class="bubble warm" data-icon="habits"></span>
+            <h3 data-i18n="home.f4.t">Habit tracking</h3>
+            <p class="muted" data-i18n="home.f4.b">Tick seven healthy study habits each day and watch your week and your streaks grow.</p>
+            <span class="more"><span data-i18n="home.f4.more">Track my habits</span><span data-icon="arrow" data-icon-class="icon-sm flip"></span></span>
+          </a>
+          <a class="card card-link" href="habits.html#timer-title">
+            <span class="bubble warm" data-icon="bell"></span>
+            <h3 data-i18n="home.f5.t">Break reminders</h3>
+            <p class="muted" data-i18n="home.f5.b">A 25- or 50-minute focus timer that ends with a stretch break, not just a beep.</p>
+            <span class="more"><span data-i18n="home.f5.more">Set a timer</span><span data-icon="arrow" data-icon-class="icon-sm flip"></span></span>
+          </a>
+          <a class="card card-link" href="habits.html#tips-title">
+            <span class="bubble warm" data-icon="sparkle"></span>
+            <h3 data-i18n="home.f6.t">Personalised tips</h3>
+            <p class="muted" data-i18n="home.f6.b">Advice chosen from your desk check, your habits and your school level, and it always tells you why.</p>
+            <span class="more"><span data-i18n="home.f6.more">See my tips</span><span data-icon="arrow" data-icon-class="icon-sm flip"></span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="home.how.eyebrow">How it works</p>
+        <h2 id="how-title" data-i18n="home.how.title">Three steps to a healthier study routine</h2>
+        <ol class="steps" style="margin-top:2rem">
+          <li><h3 data-i18n="home.how1.t">Check your setup</h3><p class="muted" data-i18n="home.how1.b">A 5-minute AR scan and checklist of the place where you really study, even if it is a bed or a kitchen table.</p></li>
+          <li><h3 data-i18n="home.how2.t">Fix the top issues</h3><p class="muted" data-i18n="home.how2.b">Get your fixes ranked by importance, with free solutions: books under the laptop, a rolled towel, a footrest.</p></li>
+          <li><h3 data-i18n="home.how3.t">Build the habit</h3><p class="muted" data-i18n="home.how3.b">Let the timer, the stretches and the daily habit list keep you on track, on the website or in the app.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="compare-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="home.compare.eyebrow">Website and app</p>
+        <h2 id="compare-title" data-i18n="home.compare.title">One companion, two places</h2>
+        <p class="lead" data-i18n="home.compare.lead">Use the website at your desk and the app in your pocket. On the same device they share your habits and your desk check.</p>
+        <div class="table-wrap" style="margin-top:1.5rem">
+          <table class="compare">
+            <caption class="sr-only" data-i18n="home.compare.caption">Features available on the website and in the mobile app</caption>
+            <thead><tr><th scope="col" data-i18n="home.compare.feature">Feature</th><th scope="col" data-i18n="home.compare.web">Website</th><th scope="col" data-i18n="home.compare.app">Mobile app</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="home.compare.r1">Best for</th><td data-i18n="home.compare.r1w">Your laptop desk and long study sessions</td><td data-i18n="home.compare.r1a">Reminders, quick check-ins and breaks on the go</td></tr>
+              <tr><th scope="row" data-i18n="home.f1.t">AR desk-setup check</th><td data-i18n="home.compare.webcam">Yes, with your webcam</td><td data-i18n="home.compare.front">Yes, with the front camera</td></tr>
+              <tr><th scope="row" data-i18n="home.f2.t">Real-time posture check</th><td data-i18n="home.compare.yes">Yes</td><td data-i18n="home.compare.r3a">Yes, plus a phone-angle "text neck" check</td></tr>
+              <tr><th scope="row" data-i18n="home.f3.t">Guided stretching visuals</th><td data-i18n="home.compare.r4w">Yes, 5 routines and 11 stretches</td><td data-i18n="home.compare.r4w">Yes, 5 routines and 11 stretches</td></tr>
+              <tr><th scope="row" data-i18n="home.compare.r5">Habits, breaks and tips</th><td data-i18n="home.compare.yes">Yes</td><td data-i18n="home.compare.r5a">Yes, plus streaks, badges and notifications</td></tr>
+              <tr><th scope="row" data-i18n="home.compare.r6">Daily 1-minute check-in</th><td data-i18n="home.compare.no">No</td><td data-i18n="home.compare.r6a">Yes, with a body map of your risk areas</td></tr>
+              <tr><th scope="row" data-i18n="home.compare.r7">Works offline</th><td data-i18n="home.compare.r7w">After the first visit, except the camera model</td><td data-i18n="home.compare.r7a">Yes, installable to your home screen</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="app-title">
+      <div class="container app-promo">
+        <img class="phone-shot" src="assets/app-home.png" width="390" height="844" data-i18n-attr="alt:home.app.alt" alt="The mobile app home screen: the Ergo Score from the last check-in, today's habits at 4 of 7, and quick actions for a check-in, a stretch break, an AR desk check and a posture check.">
+        <div>
+          <p class="eyebrow" data-i18n="home.app.eyebrow">The mobile app</p>
+          <h2 id="app-title" data-i18n="home.app.title">Your companion between classes</h2>
+          <ul class="check-list">
+            <li><span data-icon="check" data-icon-class="icon-sm"></span><span data-i18n="home.app.l1">A 1-minute daily check-in with a body map of your risk areas</span></li>
+            <li><span data-icon="check" data-icon-class="icon-sm"></span><span data-i18n="home.app.l2">Break reminders with vibration and notifications</span></li>
+            <li><span data-icon="check" data-icon-class="icon-sm"></span><span data-i18n="home.app.l3">AR posture and desk checks with the front camera</span></li>
+            <li><span data-icon="check" data-icon-class="icon-sm"></span><span data-i18n="home.app.l4">"Ask Ergo", an assistant you can type or talk to</span></li>
+          </ul>
+          <a class="btn btn-primary" href="../app/index.html"><span data-i18n="home.app.cta">Open the app</span><span data-icon="arrow" data-icon-class="icon-sm flip"></span></a>
+          <p class="small muted" style="margin-top:0.75rem" data-i18n="home.app.install">On your phone, choose "Add to home screen" in the browser menu to install it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="inclusive-title">
+      <div class="container">
+        <p class="eyebrow" data-i18n="home.inc.eyebrow">Inclusive by design</p>
+        <h2 id="inclusive-title" data-i18n="home.inc.title">Designed for every student</h2>
+        <p class="lead" data-i18n="home.inc.lead">Open the accessibility panel at any time with the button at the top of the page or Alt+A.</p>
+        <div class="grid grid-3" style="margin-top:2rem">
+          <div class="card"><span class="bubble" data-icon="eye"></span><h3 data-i18n="home.inc1.t">Low vision</h3><p class="muted" data-i18n="home.inc1.b">Text up to 150% without breaking the layout, a high-contrast mode, dark mode and a font designed for readability.</p></div>
+          <div class="card"><span class="bubble" data-icon="sun"></span><h3 data-i18n="home.inc2.t">Colour blindness</h3><p class="muted" data-i18n="home.inc2.b">Every result uses an icon and a word, never colour alone, and a colour-blind safe palette is one switch away.</p></div>
+          <div class="card"><span class="bubble" data-icon="hand"></span><h3 data-i18n="home.inc3.t">Motor impairments and RSI</h3><p class="muted" data-i18n="home.inc3.b">Everything works with the keyboard, targets are large, and timers can always be paused.</p></div>
+          <div class="card"><span class="bubble" data-icon="volume"></span><h3 data-i18n="home.inc4.t">Screen readers</h3><p class="muted" data-i18n="home.inc4.b">Labelled controls, landmarks, announced results and an optional voice that reads stretches and alerts aloud.</p></div>
+          <div class="card"><span class="bubble" data-icon="globe"></span><h3 data-i18n="home.inc5.t">Three languages</h3><p class="muted" data-i18n="home.inc5.b">English, French and Arabic, with a full right-to-left layout.</p></div>
+          <div class="card"><span class="bubble" data-icon="book"></span><h3 data-i18n="home.inc6.t">Younger students</h3><p class="muted" data-i18n="home.inc6.b">Plain words, short steps and tips adapted to middle and high school, like carrying a school bag.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band">
+          <div><h2 id="cta-title" data-i18n="home.band.title">Ready for a 5-minute desk check?</h2><p data-i18n="home.band.b">No account, no download. Just your webcam and a chair.</p></div>
+          <a class="btn btn-secondary" href="desk-check.html" data-i18n="home.cta">Check my desk setup</a>
+        </div>
+        <p class="disclaimer" style="margin-top:2rem" role="note" data-i18n="disclaimer">The companion gives general ergonomic guidance. It is not a medical device and does not diagnose. If you are in pain, see a health professional.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/content.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

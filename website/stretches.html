@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guided stretches · Student Ergonomic Companion</title>
+  <meta name="description" content="Animated stretch routines for the neck, shoulders, back, wrists and eyes, with a timer and optional voice guidance.">
+  <meta name="theme-color" content="#0b6b73">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../shared/figures.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/prefs.js"></script>
+</head>
+<body data-page="stretches" data-title="title.stretches">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow" data-i18n="str.eyebrow">Guided stretches</p>
+        <h1 data-i18n="str.title">Two minutes your back will thank you for</h1>
+        <p class="lead" data-i18n="str.lead">Animated routines for the parts of the body that studying strains. Follow the figure and the timer, and turn on the voice if you want to keep your eyes off the screen.</p>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="routines-title">
+      <div class="container">
+        <h2 id="routines-title" data-i18n="str.routines">Routines</h2>
+        <div class="grid grid-3" id="routine-grid"></div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="library-title">
+      <div class="container">
+        <h2 id="library-title" data-i18n="str.library">All stretches</h2>
+        <div class="filters" role="group" id="filters" data-i18n-attr="aria-label:str.filterLabel" aria-label="Filter stretches by body area"></div>
+        <p class="sr-only" id="filter-count" aria-live="polite"></p>
+        <div class="grid grid-3" id="stretch-grid"></div>
+        <div class="notice warn" style="margin-top:2rem"><span data-icon="warn"></span><p data-i18n="str.safety">Move slowly and never into pain. Stop and see a health professional if a stretch causes pain, numbness or dizziness.</p></div>
+      </div>
+    </section>
+
+    <dialog class="player" id="player" aria-labelledby="player-title">
+      <div class="player-inner">
+        <div class="player-head">
+          <h2 id="player-title"></h2>
+          <button type="button" class="icon-btn" id="player-close" data-i18n-attr="aria-label:common.close" aria-label="Close"><span data-icon="x"></span></button>
+        </div>
+        <div id="player-body"></div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/content.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/site.js"></script>
+  <script src="../shared/habits.js"></script>
+  <script src="../shared/stretches.js"></script>
+  <script src="js/pages/stretches.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real-time posture check · Student Ergonomic Companion</title>
+  <meta name="description" content="Keep this tab open while you study: an augmented-reality skeleton follows your head and shoulders and warns you when you slouch, lean in or tilt.">
+  <meta name="theme-color" content="#0b6b73">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../shared/figures.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/prefs.js"></script>
+</head>
+<body data-page="posture" data-title="title.posture">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow" data-i18n="post.eyebrow">Real-time posture check</p>
+        <h1 data-i18n="post.title">Your posture, live while you study</h1>
+        <p class="lead" data-i18n="post.lead">Keep this tab open next to your work. An augmented-reality skeleton follows your head and shoulders and warns you when you slouch, lean in or tilt.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container two-col">
+        <div>
+          <div class="camera">
+            <video id="pos-video" playsinline muted></video>
+            <canvas id="pos-canvas" class="mirror"></canvas>
+            <svg class="guide" id="pos-guide" viewBox="0 0 400 300" aria-hidden="true">
+              <g fill="none" stroke="#7dff9b" stroke-width="3" stroke-dasharray="8 6" opacity=".85"><ellipse cx="200" cy="105" rx="48" ry="60"/><path d="M90 290c10-55 55-85 110-85s100 30 110 85"/><line x1="70" y1="225" x2="330" y2="225"/></g>
+            </svg>
+            <div class="placeholder" id="pos-placeholder"><div><span data-icon="camera"></span><p data-i18n="pos.privacy">Video is processed on your device and never uploaded or recorded.</p></div></div>
+            <div class="status top score-badge" id="pos-score" aria-hidden="true" hidden></div>
+            <div class="status" id="pos-status" role="status" aria-live="polite" hidden></div>
+          </div>
+          <div class="row" style="margin-top:1rem">
+            <button type="button" class="btn btn-primary" id="pos-start"><span data-icon="camera"></span><span data-i18n="post.start">Start camera</span></button>
+            <button type="button" class="btn btn-secondary" id="pos-calibrate" disabled data-i18n="post.calibrate">Calibrate</button>
+          </div>
+          <p class="small muted" id="pos-hint" style="margin-top:0.5rem" data-i18n="pos.calibrateHint">Sit upright, face the camera, then press Calibrate.</p>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <h2 style="font-size:1.25rem" data-i18n="post.session">This session</h2>
+            <div class="posture-stats" id="pos-stats"></div>
+            <p class="small muted" style="margin:0.75rem 0 0" data-i18n="post.sessionNote">Counted only after calibration, while you are in view.</p>
+          </div>
+          <div class="card">
+            <h2 style="font-size:1.25rem" data-i18n="post.alerts">Alerts</h2>
+            <div class="setting"><div><span class="label" id="al-sound-l" data-i18n="post.sound">Sound</span><span class="hint" data-i18n="post.soundHint">A short tone when your posture changes for the worse.</span></div><button type="button" class="switch" role="switch" id="al-sound" aria-checked="true" aria-labelledby="al-sound-l"></button></div>
+            <div class="setting"><div><span class="label" id="al-voice-l" data-i18n="post.voice">Spoken advice</span><span class="hint" data-i18n="post.voiceHint">Reads what to fix, at most every 6 seconds.</span></div><button type="button" class="switch" role="switch" id="al-voice" aria-checked="false" aria-labelledby="al-voice-l"></button></div>
+          </div>
+          <div class="card">
+            <h2 style="font-size:1.25rem" data-i18n="post.how">How it works</h2>
+            <ol class="small" style="margin:0">
+              <li data-i18n="post.how1">Start the camera and sit so your head and shoulders are visible.</li>
+              <li data-i18n="post.how2">Sit upright the way you want to sit, then press Calibrate.</li>
+              <li data-i18n="post.how3">Study as usual. The banner turns red when your head drops forward, a shoulder rises or you lean in.</li>
+              <li data-i18n="post.how4">Every 25–50 minutes, take a break: posture alone is not enough.</li>
+            </ol>
+            <a class="btn btn-ghost" style="padding-inline:0;margin-top:0.5rem" href="habits.html#timer-title"><span data-i18n="post.timerLink">Start a focus timer</span><span data-icon="arrow" data-icon-class="icon-sm flip"></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="notice"><span data-icon="info"></span><p data-i18n="post.note">Works in recent Chrome, Edge, Firefox and Safari. It cannot see your lower back or feet; check those with the desk check. No camera? Use the desk checklist, or the phone-angle check in the app.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="../shared/icons.js"></script>
+  <script src="../shared/content.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/site.js"></script>
+  <script src="../shared/pose.js"></script>
+  <script src="../shared/posture.js"></script>
+  <script src="js/pages/posture.js"></script>
+</body>
+</html>
