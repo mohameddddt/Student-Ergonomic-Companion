@@ -1,0 +1,48 @@
+/*
+ * Animated stretch figures (shared/stretches.js). Transform origins are in
+ * SVG user units (transform-box: view-box), so each joint pivots correctly.
+ * With reduced motion, figures freeze on their key pose (30% of the cycle).
+ */
+.figure { display: block; width: 10rem; height: 10rem; margin: 0.5rem auto; color: var(--brand); overflow: visible; }
+.figure .fill { fill: var(--brand-soft, rgba(0, 0, 0, 0.06)); }
+.figure .fig-desk { stroke: var(--line, #9aa4aa); fill: var(--surface-2, #e7eef0); stroke-width: 3; }
+.figure g { transform-box: view-box; }
+
+.fig-neck .head { transform-origin: 60px 47px; animation: fig-neck 4s ease-in-out infinite; }
+.fig-chin .head { transform-origin: 60px 47px; animation: fig-chin 3s ease-in-out infinite; }
+.fig-shoulders .shoulders { animation: fig-shrug 3s ease-in-out infinite; }
+.fig-chest .arm-l { transform-origin: 41px 51px; animation: fig-chest-l 4s ease-in-out infinite; }
+.fig-chest .arm-r { transform-origin: 79px 51px; animation: fig-chest-r 4s ease-in-out infinite; }
+.fig-chest .head { transform-origin: 60px 47px; animation: fig-lift 4s ease-in-out infinite; }
+.fig-twist .torso-grp { transform-origin: 60px 90px; animation: fig-twist 4s ease-in-out infinite; }
+.fig-reach .arm-l { transform-origin: 41px 51px; animation: fig-reach-l 4s ease-in-out infinite; }
+.fig-reach .arm-r { transform-origin: 79px 51px; animation: fig-reach-r 4s ease-in-out infinite; }
+.fig-wrist .hand { transform-origin: 62px 72px; animation: fig-wrist 4s ease-in-out infinite; }
+.fig-circles .hand { transform-origin: 62px 72px; animation: fig-circles 2.4s linear infinite; }
+.fig-eye .ray { animation: fig-ray 2s ease-in-out infinite; }
+.fig-blink .lid { transform-origin: 60px 60px; animation: fig-blink 2.4s ease-in-out infinite; }
+.fig-walk .leg-l { transform-origin: 60px 70px; animation: fig-step 1.2s ease-in-out infinite; }
+.fig-walk .leg-r { transform-origin: 60px 70px; animation: fig-step 1.2s ease-in-out infinite reverse; }
+.fig-walk .arm-l { transform-origin: 60px 36px; animation: fig-step 1.2s ease-in-out infinite reverse; }
+.fig-walk .arm-r { transform-origin: 60px 36px; animation: fig-step 1.2s ease-in-out infinite; }
+
+@keyframes fig-neck { 0%, 100% { transform: rotate(0); } 20%, 40% { transform: rotate(-20deg); } 60%, 80% { transform: rotate(20deg); } }
+@keyframes fig-chin { 0%, 100% { transform: none; } 30%, 60% { transform: translateY(3px) scale(0.92); } }
+@keyframes fig-shrug { 0%, 100% { transform: none; } 30%, 45% { transform: translateY(-7px); } }
+@keyframes fig-chest-l { 0%, 100% { transform: none; } 30%, 60% { transform: rotate(32deg); } }
+@keyframes fig-chest-r { 0%, 100% { transform: none; } 30%, 60% { transform: rotate(-32deg); } }
+@keyframes fig-lift { 0%, 100% { transform: none; } 30%, 60% { transform: translateY(-3px); } }
+@keyframes fig-twist { 0%, 100% { transform: none; } 20%, 40% { transform: scaleX(0.7) skewY(5deg); } 60%, 80% { transform: scaleX(0.7) skewY(-5deg); } }
+@keyframes fig-reach-l { 0%, 100% { transform: none; } 30%, 65% { transform: rotate(158deg); } }
+@keyframes fig-reach-r { 0%, 100% { transform: none; } 30%, 65% { transform: rotate(-158deg); } }
+@keyframes fig-wrist { 0%, 100% { transform: none; } 30%, 45% { transform: rotate(-40deg); } 65%, 80% { transform: rotate(35deg); } }
+@keyframes fig-circles { 0% { transform: rotate(-25deg); } 25% { transform: rotate(0deg) translateY(-3px); } 50% { transform: rotate(25deg); } 75% { transform: rotate(0deg) translateY(3px); } 100% { transform: rotate(-25deg); } }
+@keyframes fig-ray { 0%, 100% { opacity: 0.25; } 30%, 60% { opacity: 1; } }
+@keyframes fig-blink { 0%, 20%, 45%, 100% { transform: none; } 30%, 35% { transform: scaleY(-1); } }
+@keyframes fig-step { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(16deg); } }
+
+/* Reduced motion: show the key pose, still. */
+@media (prefers-reduced-motion: reduce) {
+  .figure g { animation-play-state: paused !important; animation-delay: -1.2s !important; animation-duration: 4s !important; animation-iteration-count: infinite !important; }
+}
+:root.reduce-motion .figure g { animation-play-state: paused !important; animation-delay: -1.2s !important; animation-duration: 4s !important; animation-iteration-count: infinite !important; }
