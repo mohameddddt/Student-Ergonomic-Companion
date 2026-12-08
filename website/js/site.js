@@ -73,8 +73,76 @@
     ['habits.html', 'habits', 'nav.habits'],
     ['help.html', 'help', 'nav.help']
   ];
-  var LOGO = '<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="11" fill="var(--brand)"/>' +
-    '<path d="M11 29h18M14 29l2-6h8l2 6M20 23V13" stroke="var(--brand-on)" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="20" cy="10" r="3" fill="var(--brand-on)"/></svg>';
+  // The SomaTrack mascot. Decorative: the brand name next to it is the link text.
+  var LOGO = '<img class="brand-mark" src="assets/visuals/logo.png?v=2" width="128" height="123" alt="">';
+  var REPO = 'https://github.com/mohameddddt/Student-Ergonomic-Companion';
+
+  // Language picker: a button that opens a styled listbox (a native <select>
+  // popup cannot be themed). Arrow keys, Home/End, Enter/Space and Escape work.
+  var LANGS = [['en', 'English', 'EN'], ['fr', 'Français', 'FR'], ['ar', 'العربية', 'ع']];
+  function langMenu() {
+    var cur = LANGS.filter(function (l) { return l[0] === prefs.lang; })[0] || LANGS[0];
+    return '<div class="lang-menu">' +
+      '<button type="button" class="lang-btn" id="lang-select" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-list" aria-label="' + esc(t('lang.label')) + ': ' + cur[1] + '">' +
+      icon('globe', 'icon-sm') + '<span class="lang-name" lang="' + cur[0] + '">' + cur[1] + '</span><span class="lang-code" lang="' + cur[0] + '" aria-hidden="true">' + cur[2] + '</span>' +
+      '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>' +
+      '<ul class="lang-list" id="lang-list" role="listbox" tabindex="-1" aria-label="' + esc(t('lang.label')) + '" hidden>' +
+      LANGS.map(function (l) {
+        var on = l[0] === prefs.lang;
+        return '<li role="option" id="lang-opt-' + l[0] + '" data-lang="' + l[0] + '" lang="' + l[0] + '" aria-selected="' + on + '">' +
+          '<span class="lang-code" aria-hidden="true">' + l[2] + '</span><span>' + l[1] + '</span>' + (on ? icon('check', 'icon-sm tick') : '') + '</li>';
+      }).join('') + '</ul></div>';
+  }
+
+  function bindLangMenu() {
+    var btn = document.getElementById('lang-select');
+    var list = document.getElementById('lang-list');
+    var opts = [].slice.call(list.querySelectorAll('[role="option"]'));
+    var active = 0;
+    function setActive(i) {
+      active = (i + opts.length) % opts.length;
+      opts.forEach(function (o, j) { o.classList.toggle('active', j === active); });
+      list.setAttribute('aria-activedescendant', opts[active].id);
+    }
+    function open() {
+      list.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      setActive(Math.max(0, opts.findIndex(function (o) { return o.getAttribute('aria-selected') === 'true'; })));
+      list.focus();
+      document.addEventListener('pointerdown', outside, true);
+    }
+    function close(refocus) {
+      if (list.hidden) return;
+      list.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      document.removeEventListener('pointerdown', outside, true);
+      if (refocus) btn.focus();
+    }
+    function choose(i) {
+      var lang = opts[i].getAttribute('data-lang');
+      close(true);
+      if (lang !== prefs.lang) setPref('lang', lang);
+    }
+    function outside(e) { if (!e.target.closest('.lang-menu')) close(false); }
+    btn.addEventListener('click', function () { if (list.hidden) open(); else close(true); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); if (e.key === 'ArrowUp') setActive(opts.length - 1); }
+    });
+    list.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
+      else if (e.key === 'End') { e.preventDefault(); setActive(opts.length - 1); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(active); }
+      else if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      else if (e.key === 'Tab') { close(false); }
+    });
+    list.addEventListener('focusout', function (e) { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('.lang-menu')) close(false); });
+    opts.forEach(function (o, i) {
+      o.addEventListener('pointermove', function () { if (active !== i) setActive(i); });
+      o.addEventListener('click', function () { choose(i); });
+    });
+  }
 
   function renderHeader() {
     var page = document.body.getAttribute('data-page');
@@ -87,15 +155,12 @@
         return '<li><a href="' + n[0] + '"' + (n[1] === page ? ' aria-current="page"' : '') + '>' + esc(t(n[2])) + '</a></li>';
       }).join('') + '<li><a href="../app/index.html">' + esc(t('nav.app')) + '</a></li></ul></nav>' +
       '<div class="header-tools">' +
-      '<label class="sr-only" for="lang-select">' + esc(t('lang.label')) + '</label>' +
-      '<select id="lang-select" class="lang-select">' +
-      [['en', 'English'], ['fr', 'Français'], ['ar', 'العربية']].map(function (l) {
-        return '<option value="' + l[0] + '" lang="' + l[0] + '"' + (prefs.lang === l[0] ? ' selected' : '') + '>' + l[1] + '</option>';
-      }).join('') + '</select>' +
+      langMenu() +
       '<button type="button" class="icon-btn" id="a11y-open" aria-haspopup="dialog" aria-keyshortcuts="Alt+A" aria-label="' + esc(t('a11y.open')) + '" title="' + esc(t('a11y.open')) + ' (Alt+A)">' + icon('a11y') + '</button>' +
+      '<a class="btn btn-primary header-cta" href="desk-check.html">' + esc(t('nav.cta')) + '</a>' +
       '<button type="button" class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="' + esc(t('nav.menu')) + '">' + icon('menu') + '</button>' +
       '</div></div>';
-    document.getElementById('lang-select').addEventListener('change', function (e) { setPref('lang', e.target.value); });
+    bindLangMenu();
     document.getElementById('a11y-open').addEventListener('click', openPanel);
     var menuBtn = document.getElementById('menu-btn');
     menuBtn.addEventListener('click', function () {
