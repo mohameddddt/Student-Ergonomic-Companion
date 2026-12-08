@@ -59,20 +59,23 @@ Tab bar: Home │ Habits │ Coach │ AR check │ Settings
 
 ## 4.3 Design system
 
+**Website: the SomaTrack look, made accessible.** The website reuses the visual language of our earlier SomaTrack audit website, which students already knew: an off-white `#fbfbfd` canvas with grey `#f5f5f7` sections, a frosted-glass sticky navigation, near-black pill buttons, a green accent, large semibold IBM Plex Sans Arabic headings, the green "U" mascot (logo and the four "How it works" illustrations), zig-zag steps and a black call-to-action band. We kept the look but not the colours that failed in round 0. SomaTrack's green `#34c759` (2.2:1 on white) and grey `#86868b` (3.6:1) are now used only as fills (scan line, meters, timer ring, current-page dot). Text uses green `#1d7a35` (5.4:1) and grey `#6e6e73` (5.1:1). Dark mode follows SomaTrack's black theme, where `#34c759` passes (9.5:1).
+
 | Element | Choice | Why |
 |---|---|---|
-| **Primary colour** | Teal `#0b6b73` (dark mode `#4fd1d9`, high contrast `#004a50`) | Calm, health-related, 6.2:1 with white, distinct from the green "good" status |
-| **Text** | `#15202b` on `#f4f7f8`; secondary `#5b6168` (6.3:1) | Lessons from round 0, where the grey `#86868b` was only 3.6:1 |
+| **Website colours** | Ink `#1d1d1f` buttons and text on `#fbfbfd` / `#f5f5f7`; green `#1d7a35` text (dark mode `#34c759`, high contrast `#0b5a24`); `#34c759` only as a fill | Same identity as SomaTrack, with every text pair at 4.5:1 or more |
+| **App primary colour** | Teal `#0b6b73` (dark mode `#4fd1d9`, high contrast `#004a50`) | Calm, health-related, 6.2:1 with white, distinct from the green "good" status |
+| **Text** | App: `#15202b` on `#f4f7f8`, secondary `#5b6168` (6.3:1). Website: `#1d1d1f`, secondary `#6e6e73` (4.6–5.1:1) | Lessons from round 0, where the grey `#86868b` was only 3.6:1 |
 | **Status** | Good `#1f7a36` ✓ · Could improve `#b25000` ⚠ · Fix this `#d70015` ⛔ · Not checked ⊖ | Icon + word + colour, never colour alone (WCAG 1.4.1) |
 | **Colour-blind palette** | Okabe-Ito blue / orange / vermillion | Distinguishable with deuteranopia and protanopia |
-| **Typography** | Lexend (Latin, designed for reading fluency) + IBM Plex Sans Arabic; Atkinson Hyperlegible as "readable font" | Readability; one Arabic family; a font designed for low vision |
+| **Typography** | Website: IBM Plex Sans Arabic for Latin and Arabic (as in SomaTrack). App: Lexend + IBM Plex Sans Arabic. Both: Atkinson Hyperlegible as the "readable font" | One family covers both scripts; a font designed for low vision |
 | **Scale** | rem-based, root size changes with the text-size setting (100–150%) | Everything scales and reflows |
-| **Shape** | Rounded cards (20 px), pill buttons, 44–48 px targets | Friendly, thumb-friendly, WCAG 2.5.8 |
+| **Shape** | Rounded cards (20 px), pill buttons, glass navigation, 44–48 px targets | Friendly, thumb-friendly, WCAG 2.5.8 |
 | **Icons** | One shared inline SVG line set (`shared/icons.js`), decorative and `aria-hidden` | Consistent, works offline |
-| **Images** | Annotated setup illustration with AR guides, animated stretch figures, AR overlays, body map, charts | Demonstrative images that teach the target posture |
+| **Images** | SomaTrack mascot illustrations (website), an annotated setup illustration with AR guides in a mock "live scan" window, animated stretch figures, AR overlays, body map, charts | Demonstrative images that teach the target posture |
 | **Motion** | Short fades; stretch figures animate but freeze on their key pose with reduced motion | Vestibular safety (WCAG 2.3.3) without losing the instruction |
 
-All contrast ratios are measured by [`tools/contrast_check.py`](../tools/contrast_check.py) (41 pairs, 0 failing).
+All contrast ratios are measured by [`tools/contrast_check.py`](../tools/contrast_check.py) (77 pairs, 0 failing).
 
 ## 4.4 Key design decisions (and the alternatives we rejected)
 
