@@ -132,7 +132,7 @@ export default async function (page) {
 
   // Arabic (right to left) and French
   await page.goto(W + 'index.html', 1000);
-  await page.eval(`(() => { const s = document.getElementById('lang-select'); s.value = 'ar'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await page.eval(`(() => { document.getElementById('lang-select').click(); document.getElementById('lang-opt-ar').click(); })()`);
   await page.sleep(400);
   assert(await page.eval(`document.documentElement.dir === 'rtl' && document.querySelector('h1').textContent.includes('ادرس')`), 'Arabic switches the page to right-to-left');
   await page.shot(`${OUT}/16-home-arabic.png`);
