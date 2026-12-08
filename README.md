@@ -46,7 +46,7 @@ The repository is a static site. The included workflow [`.github/workflows/pages
 |---|---|
 | `node tools/test_shared.mjs` | 42 unit checks: desk-check measurements and scoring, habits and tips, stretches, check-in model, assistant |
 | `python tools/check_i18n.py` | Every interface string exists in English, French and Arabic |
-| `python tools/contrast_check.py` | 41 colour pairs meet WCAG 2.2 AA (light, dark, colour-blind, high contrast) |
+| `python tools/contrast_check.py` | 77 colour pairs meet WCAG 2.2 AA (light, dark, colour-blind, high contrast) |
 | `node tools/browser/cdp.mjs tools/browser/test_web.mjs` | Website end to end (keyboard, panel, AR desk check with a fake camera, player, habits, Arabic, mobile, 150% reflow) and screenshots |
 | `node tools/browser/cdp.mjs tools/browser/test_app.mjs` | App end to end (onboarding, check-in, habits, coach, routines, AR checks, assistant, settings, 150% reflow, Arabic) and screenshots |
 | `node tools/browser/cdp.mjs tools/browser/audit.mjs` | axe-core WCAG 2.2 A/AA audit of 17 website and 20 app pages and states |
@@ -61,5 +61,6 @@ Start with [`docs/README.md`](docs/README.md): problem and audience, user resear
 ## Credits
 
 - Pose estimation: [MediaPipe Pose Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) (Google), loaded from jsDelivr.
-- Fonts: Lexend, IBM Plex Sans Arabic and Atkinson Hyperlegible (Google Fonts).
+- Fonts: IBM Plex Sans Arabic, Lexend (app) and Atkinson Hyperlegible (Google Fonts).
+- Website visual design, logo and mascot illustrations: our earlier SomaTrack audit website.
 - Survey data and check-in rules: our earlier SomaTrack project (541 students).
