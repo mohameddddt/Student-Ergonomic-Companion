@@ -8,7 +8,7 @@
 |---|---|---|
 | **WCAG 2.2 AA** (W3C) | Checklist below | Applied |
 | **axe-core 4.10** (Deque) via a headless browser ([`tools/browser/audit.mjs`](../tools/browser/audit.mjs)) | Automated audit of 17 website pages and states and 20 app screens and states, including dark mode, Arabic, high contrast and open dialogs | Done: 0 failing elements |
-| **Contrast script** ([`tools/contrast_check.py`](../tools/contrast_check.py), WCAG luminance formula) | Every text/background pair and UI component in light, dark, colour-blind and high-contrast themes | Done: 41 pairs, 0 failing |
+| **Contrast script** ([`tools/contrast_check.py`](../tools/contrast_check.py), WCAG luminance formula) | Every text/background pair and UI component in light, dark, colour-blind and high-contrast themes | Done: 77 pairs, 0 failing |
 | **End-to-end tests** ([`tools/browser/`](../tools/browser/)) | Skip link is the first Tab stop, Alt+A, Escape, focus management, reflow at 150% text on every page and screen, right-to-left | Done: all pass |
 | **i18n checker** ([`tools/check_i18n.py`](../tools/check_i18n.py)) | Every string exists in English, French and Arabic (WCAG 3.1 language of parts, understandable content) | Done |
 | **Okabe-Ito palette** | Colour-blind safe status colours (optional mode) | Applied |
@@ -69,6 +69,10 @@ Output of `python tools/contrast_check.py` (excerpt):
 | Status chips (good / could improve / fix this) | 4.52 – 4.71 ✓ |
 | Dark mode secondary text `#aab2b8` / `#161b1e` | 8.08 ✓ |
 | Dark mode brand text `#4fd1d9` / `#161b1e` | 9.47 ✓ |
+| Website secondary text `#6e6e73` on white / grey `#f5f5f7` | 5.07 / 4.66 ✓ |
+| Website green text `#1d7a35` on white / green tint | 5.40 / 4.87 ✓ |
+| Website pill button: white on `#1d1d1f` | 16.83 ✓ |
+| Website dark mode green `#34c759` on black | 9.46 ✓ |
 | Colour-blind chips (light / dark) | 4.86 – 10.97 ✓ |
 | High-contrast brand text | 10.02 – 13.30 ✓ (AAA) |
 | Control borders (non-text) | 6.26 ✓ |
