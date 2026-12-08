@@ -175,15 +175,18 @@
     var el = document.getElementById('site-footer');
     if (!el) return;
     el.innerHTML = '<div class="container"><div class="footer-grid">' +
-      '<div><a class="brand" href="index.html">' + LOGO + '<span>' + esc(t('brand.name')) + '</span></a>' +
-      '<p class="muted small" style="margin-top:1rem;max-width:26rem">' + esc(t('footer.about')) + '</p></div>' +
+      '<div><a class="brand" href="index.html">' + LOGO + '<span class="brand-name">' + esc(t('brand.name')) + '</span></a>' +
+      '<p class="muted" style="margin-top:1rem;max-width:22rem">' + esc(t('footer.about')) + '</p></div>' +
       '<nav aria-label="' + esc(t('footer.toolsNav')) + '"><h2>' + esc(t('footer.tools')) + '</h2><ul>' +
       NAV.slice(1, 5).map(function (n) { return '<li><a href="' + n[0] + '">' + esc(t(n[2])) + '</a></li>'; }).join('') +
       '<li><a href="../app/index.html">' + esc(t('nav.app')) + '</a></li></ul></nav>' +
       '<nav aria-label="' + esc(t('footer.infoNav')) + '"><h2>' + esc(t('footer.info')) + '</h2><ul>' +
       '<li><a href="help.html">' + esc(t('nav.help')) + '</a></li>' +
       '<li><a href="accessibility.html">' + esc(t('footer.a11y')) + '</a></li>' +
-      '<li><a href="privacy.html">' + esc(t('footer.privacy')) + '</a></li></ul></nav></div>' +
+      '<li><a href="privacy.html">' + esc(t('footer.privacy')) + '</a></li></ul></nav>' +
+      '<nav aria-label="' + esc(t('footer.project')) + '"><h2>' + esc(t('footer.project')) + '</h2><ul>' +
+      '<li><a href="' + REPO + '">' + esc(t('footer.github')) + '</a></li>' +
+      '<li><a href="' + REPO + '/tree/main/docs#readme">' + esc(t('footer.docs')) + '</a></li></ul></nav></div>' +
       '<div class="footer-bottom"><span>' + esc(t('footer.disclaimer')) + '</span><span>' + esc(t('footer.course')) + '</span></div></div>';
   }
 
