@@ -102,7 +102,7 @@
     S.announce(title + ' ' + body);
     S.speak(title + ' ' + body, true);
     if ('Notification' in window && Notification.permission === 'granted') {
-      try { new Notification(title, { body: body, icon: 'assets/favicon.svg', tag: 'sec-break' }); } catch (e) { /* not allowed */ }
+      try { new Notification(title, { body: body, icon: 'assets/favicon.png', tag: 'sec-break' }); } catch (e) { /* not allowed */ }
     }
   }
 
@@ -130,6 +130,11 @@
   }
 
   // -------------------------------------------------------------- tips
+  // Each tip gets a topic icon, and its reason a small labelled badge.
+  var TIP_ICON = { screen_books: 'monitor', arm_length: 'ruler', eyes_202020: 'eye', move_breaks: 'stretch', chair_towel: 'chair', light_side: 'sun',
+    phone_eye_level: 'phone', feet_support: 'feet', external_mouse: 'hand', external_keyboard: 'keyboard', water_bottle: 'water', break_timer: 'bell',
+    desk_not_bed: 'bed', elbows_keyboard: 'elbow', sleep_routine: 'moon', stress_breathing: 'heart', backpack: 'book', short_sessions: 'calendar', library_chair: 'grad' };
+  var WHY_ICON = { desk: 'scan', habit: 'calendar', risk: 'warn', school: 'grad', uni: 'grad', general: 'sparkle' };
   function renderTips() {
     var d = H.load();
     $('audience').innerHTML = ['middle', 'high', 'uni'].map(function (a) {
@@ -137,7 +142,9 @@
     }).join('');
     var tips = H.personalTips({ data: d, limit: 4 });
     $('tip-list').innerHTML = tips.map(function (tp) {
-      return '<li class="tip">' + icon('sparkle') + '<div><strong>' + esc(t('tip.' + tp.id + '.t')) + '</strong><span>' + esc(t('tip.' + tp.id + '.b')) + '</span><br><span class="why">' + esc(t('why.' + tp.why, tp.vars)) + '</span></div></li>';
+      return '<li class="tip"><div class="tip-top"><span class="tip-ic">' + icon(TIP_ICON[tp.id] || 'sparkle') + '</span>' +
+        '<span class="why why-' + tp.why + '">' + icon(WHY_ICON[tp.why] || 'sparkle', 'icon-sm') + esc(t('why.' + tp.why, tp.vars)) + '</span></div>' +
+        '<h3>' + esc(t('tip.' + tp.id + '.t')) + '</h3><p>' + esc(t('tip.' + tp.id + '.b')) + '</p></li>';
     }).join('');
     $('tip-note').innerHTML = d.desk ? '' : '<div class="notice" style="margin-top:1rem">' + icon('scan') + '<p>' + esc(t('hab.noDesk')) + ' <a href="desk-check.html">' + esc(t('home.cta')) + '</a></p></div>';
   }
