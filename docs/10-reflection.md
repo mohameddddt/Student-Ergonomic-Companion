@@ -20,7 +20,7 @@
 | **H3 User control and freedom** | Every camera result is editable; Back keeps answers; pause or skip stretches; untick habits; delete all data |
 | **H6 Recognition rather than recall** | Visible choices instead of typing; habits always listed; tips state their reason |
 | **H10 Help and documentation** | Annotated ideal-setup illustration, Help and FAQ, onboarding, assistant |
-| **WCAG 2.2 AA (POUR)** | Contrast tokens (41 pairs measured), labels and fieldsets, keyboard access, reflow at 150%, reduced motion, quiet live regions; axe-core: 0 failing elements on 37 pages and states |
+| **WCAG 2.2 AA (POUR)** | Contrast tokens (77 pairs measured), labels and fieldsets, keyboard access, reflow at 150%, reduced motion, quiet live regions; axe-core: 0 failing elements on 37 pages and states |
 
 ## Key changes made from feedback and testing
 
