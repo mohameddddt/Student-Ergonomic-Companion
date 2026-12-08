@@ -37,7 +37,7 @@ PAIRS = [
     ("baseline: green text on white", "#34c759", "#ffffff", 4.5),
     ("baseline: orange severity text", "#ff9500", "#ffffff", 4.5),
     ("baseline: red severity text", "#ff3b30", "#ffffff", 4.5),
-    # ---- light theme (website + app share these tokens)
+    # ---- light theme (app)
     ("light: text on white", "#15202b", "#ffffff", 4.5),
     ("light: text on page background", "#15202b", "#f4f7f8", 4.5),
     ("light: muted text on white", "#5b6168", "#ffffff", 4.5),
@@ -56,7 +56,7 @@ PAIRS = [
     ("light: warm accent icon (non-text)", "#b25000", "#fff1e0", 3.0),
     ("light: control borders, switches (non-text)", "#5b6168", "#ffffff", 3.0),
     ("light: focus ring on white (non-text)", "#0b6b73", "#ffffff", 3.0),
-    # ---- dark theme
+    # ---- dark theme (app)
     ("dark: text on surface", "#eef2f4", "#161b1e", 4.5),
     ("dark: text on page background", "#eef2f4", "#0b0f11", 4.5),
     ("dark: muted text on surface", "#aab2b8", "#161b1e", 4.5),
@@ -80,6 +80,40 @@ PAIRS = [
     ("high contrast light: brand text on white", "#004a50", "#ffffff", 7.0),
     ("high contrast dark: brand text on surface", "#7ff3f9", "#161b1e", 7.0),
     ("high contrast dark: focus ring (non-text)", "#ffd400", "#161b1e", 3.0),
+    # ---- website, SomaTrack design language (website/css/site.css)
+    # SomaTrack's own #34c759 / #86868b failed (see baseline); the website keeps
+    # the look with a darker green and grey for text and #34c759 only as a fill.
+    ("web light: text on canvas", "#1d1d1f", "#fbfbfd", 4.5),
+    ("web light: muted text on white", "#6e6e73", "#ffffff", 4.5),
+    ("web light: muted text on canvas", "#6e6e73", "#fbfbfd", 4.5),
+    ("web light: muted text on grey sections", "#6e6e73", "#f5f5f7", 4.5),
+    ("web light: muted text on green tint", "#6e6e73", "#e8f7ec", 4.5),
+    ("web light: green text on white", "#1d7a35", "#ffffff", 4.5),
+    ("web light: green text on grey sections", "#1d7a35", "#f5f5f7", 4.5),
+    ("web light: green text on green tint (tags, chips)", "#1d7a35", "#e8f7ec", 4.5),
+    ("web light: white on green (switch, ok)", "#ffffff", "#1d7a35", 4.5),
+    ("web light: white on ink pill button", "#ffffff", "#1d1d1f", 4.5),
+    ("web light: white on ink hover", "#ffffff", "#333336", 4.5),
+    ("web light: footer links on grey", "#515154", "#f5f5f7", 4.5),
+    ("web light: black on #34c759 (current step number)", "#000000", "#34c759", 4.5),
+    ("web light: focus ring on canvas (non-text)", "#0071e3", "#fbfbfd", 3.0),
+    ("web light: control borders, switches (non-text)", "#6e6e73", "#ffffff", 3.0),
+    ("web band: text on black band", "#f5f5f7", "#000000", 4.5),
+    ("web band: muted text on black band", "#a1a1a6", "#000000", 4.5),
+    ("web band: ink on white button", "#1d1d1f", "#ffffff", 4.5),
+    ("web dark: text on surface", "#f5f5f7", "#1c1c1e", 4.5),
+    ("web dark: muted text on black", "#a1a1a6", "#000000", 4.5),
+    ("web dark: muted text on surface", "#a1a1a6", "#1c1c1e", 4.5),
+    ("web dark: muted text on surface-2", "#a1a1a6", "#2c2c2e", 4.5),
+    ("web dark: green text on black", "#34c759", "#000000", 4.5),
+    ("web dark: green text on surface-2", "#34c759", "#2c2c2e", 4.5),
+    ("web dark: green text on green tint", "#34c759", "#0f2a17", 4.5),
+    ("web dark: ink on light pill button", "#1d1d1f", "#f5f5f7", 4.5),
+    ("web dark: black on green (switch)", "#000000", "#34c759", 4.5),
+    ("web dark: muted text on band surface", "#a1a1a6", "#1c1c1e", 4.5),
+    ("web dark: focus ring on black (non-text)", "#64b5ff", "#000000", 3.0),
+    ("web high contrast light: green text on white", "#0b5a24", "#ffffff", 7.0),
+    ("web high contrast dark: green text on black", "#7dff9a", "#000000", 7.0),
     # ---- camera banners (white text on the opaque banner colours)
     ("camera: status on 'good' banner", "#ffffff", "#145a28", 4.5),
     ("camera: status on 'bad' banner", "#ffffff", "#961414", 4.5),
