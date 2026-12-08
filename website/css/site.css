@@ -1,5 +1,9 @@
 /*
  * Student Ergonomic Companion: website styles.
+ * Visual language from our SomaTrack audit website (Apple-style: off-white
+ * canvas, glass navigation, ink pill buttons, green accent, mascot visuals),
+ * with its colours darkened where they failed WCAG: SomaTrack's #34c759 green
+ * and #86868b grey are only used for fills here, never for text on light.
  * Sizes are in rem so the accessibility panel's text-size setting (root font
  * size) scales everything. Every colour pair is checked by
  * tools/contrast_check.py (WCAG 2.2 AA).
@@ -8,59 +12,78 @@
   --scale: 1;
   font-size: calc(100% * var(--scale));
 
-  --bg: #f4f7f8;
+  --bg: #fbfbfd;
   --surface: #ffffff;
-  --surface-2: #e7eef0;
-  --text: #15202b;
-  --muted: #5b6168;
-  --line: #c9d3d7;
-  --brand: #0b6b73;
-  --brand-strong: #085a61;
+  --surface-2: #f5f5f7;
+  --alt: #f5f5f7;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #d2d2d7;
+  --hairline: rgba(0, 0, 0, 0.06);
+  --ink: #1d1d1f;
+  --ink-hover: #333336;
+  --ink-on: #ffffff;
+  --brand: #1d7a35;
+  --brand-strong: #167033;
   --brand-on: #ffffff;
-  --brand-soft: #e0f2f3;
+  --brand-soft: #e8f7ec;
+  --green: #34c759;
   --accent: #b25000;
   --accent-soft: #fff1e0;
-  --focus: #0b6b73;
-  --ok: #1f7a36;
-  --ok-bg: #e3f4e7;
+  --focus: #0071e3;
+  --ok: #1d7a35;
+  --ok-bg: #e8f7ec;
   --warn: #b25000;
   --warn-bg: #fff1e0;
   --bad: #d70015;
   --bad-bg: #ffe5e7;
-  --hero-from: #e0f2f3;
-  --hero-to: #f4f7f8;
+  --glass: rgba(251, 251, 253, 0.8);
+  --band: #000000;
+  --band-text: #f5f5f7;
+  --band-muted: #a1a1a6;
 
   --radius: 1.25rem;
+  --radius-lg: 1.875rem;
   --radius-sm: 0.75rem;
-  --shadow: 0 0.25rem 1.5rem rgba(16, 42, 45, 0.08);
-  --font: 'Lexend', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --max: 72rem;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --shadow-float: 0 20px 50px rgba(0, 0, 0, 0.06);
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --font: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --max: 67.5rem;
   color-scheme: light;
 }
 
 :root.dark {
-  --bg: #0b0f11;
-  --surface: #161b1e;
-  --surface-2: #232a2e;
-  --text: #eef2f4;
-  --muted: #aab2b8;
-  --line: #3a4449;
-  --brand: #4fd1d9;
-  --brand-strong: #7fe0e6;
-  --brand-on: #00292c;
-  --brand-soft: #10292b;
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --surface-2: #2c2c2e;
+  --alt: #111111;
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --line: #424245;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --ink: #f5f5f7;
+  --ink-hover: #ffffff;
+  --ink-on: #1d1d1f;
+  --brand: #34c759;
+  --brand-strong: #30d158;
+  --brand-on: #000000;
+  --brand-soft: #0f2a17;
   --accent: #ffb86b;
   --accent-soft: #3a2600;
-  --focus: #4fd1d9;
+  --focus: #64b5ff;
   --ok: #30d158;
   --ok-bg: #0f2e18;
   --warn: #ff9f0a;
   --warn-bg: #3a2600;
   --bad: #ff6961;
   --bad-bg: #3d1210;
-  --hero-from: #10292b;
-  --hero-to: #0b0f11;
+  --glass: rgba(0, 0, 0, 0.8);
+  --band: #1c1c1e;
   --shadow: none;
+  --shadow-hover: none;
+  --shadow-float: 0 20px 50px rgba(0, 0, 0, 0.3);
   color-scheme: dark;
 }
 
@@ -68,9 +91,9 @@
 :root.cvd { --ok: #0060a8; --ok-bg: #e1efff; --warn: #9a5b00; --warn-bg: #fff3d6; --bad: #b33c00; --bad-bg: #ffe4d6; }
 :root.cvd.dark { --ok: #56b4e9; --ok-bg: #0b2233; --warn: #f0e442; --warn-bg: #2e2a00; --bad: #e69f00; --bad-bg: #33240a; }
 
-:root.hc { --muted: #15202b; --line: #15202b; --brand: #004a50; --brand-strong: #003338; --focus: #000000; }
-:root.hc.dark { --muted: #ffffff; --line: #ffffff; --brand: #7ff3f9; --brand-strong: #b8fbfe; --brand-on: #000000; --focus: #ffd400; }
-:root.hc .card, :root.hc .btn-secondary, :root.hc .choice, :root.hc .site-header { border-width: 2px; border-color: var(--line); }
+:root.hc { --muted: #1d1d1f; --line: #1d1d1f; --hairline: #1d1d1f; --brand: #0b5a24; --brand-strong: #084a1d; --focus: #000000; --glass: #fbfbfd; }
+:root.hc.dark { --muted: #ffffff; --line: #ffffff; --hairline: #ffffff; --brand: #7dff9a; --brand-strong: #b4ffc4; --brand-on: #000000; --focus: #ffd400; --glass: #000000; }
+:root.hc .card, :root.hc .steps li, :root.hc .btn-secondary, :root.hc .choice, :root.hc .site-header, :root.hc .window { border: 2px solid var(--line); }
 
 :root.readable { --font: 'Atkinson Hyperlegible', Verdana, sans-serif; letter-spacing: 0.02em; word-spacing: 0.08em; }
 :root.readable p, :root.readable li, :root.readable dd { line-height: 1.85; }
