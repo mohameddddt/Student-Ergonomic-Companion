@@ -16,3 +16,6 @@ node_modules/
 # Usability-test recordings and signed consent forms must never be committed
 docs/testing/recordings/
 docs/testing/consent-signed/
+
+# React website build output
+web/dist/
