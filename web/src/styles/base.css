@@ -1,0 +1,139 @@
+/*
+ * "Field manual" design: 24px graph paper, measurement lines with diamond
+ * joints, hard offset shadows, rotated stickers and a periwinkle body map.
+ *
+ * Display modes come from public/prefs.js as classes on <html>:
+ *   .dark  .hc (high contrast)  .cvd (colour-blind palette)  .readable
+ *   .underline  .reduce-motion  and --scale for the text size.
+ */
+:root {
+  --paper: #F3EEE3;
+  --paper-2: #E9E2D1;
+  --grid: #DDD5C3;
+  --ink: #15130F;
+  --ink-soft: #57514A;
+  --peri: #B8C0FF;
+  --ache: #FF4D6D;
+  --upright: #C8F169;
+  --shadow: #15130F;
+  --band: #15130F;
+  --on-accent: #15130F;
+  --cream: #F7F3EA;
+  --receipt: #FFFDF7;
+  --body-fill: #FBFAFF;
+  --focus: #FF4D6D;
+
+  --display: "Bricolage Grotesque", "IBM Plex Sans Arabic", "Arial Narrow", system-ui, sans-serif;
+  --soft: "Instrument Serif", "IBM Plex Sans Arabic", Georgia, serif;
+  --mono: "JetBrains Mono", "IBM Plex Sans Arabic", ui-monospace, Consolas, monospace;
+  --text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  --cell: 24px;
+  --rule: 2px;
+  --max: 1280px;
+  color-scheme: light;
+}
+:root.dark {
+  --paper: #17150F; --paper-2: #221F18; --grid: #29251D; --ink: #F1EBDD; --ink-soft: #B8AF9E;
+  --peri: #A3ACF4; --ache: #FF6482; --upright: #C8F169; --shadow: #7D86DA; --band: #0C0B08;
+  --on-accent: #15130F; --cream: #F3EEE3; --receipt: #FFFDF7; --body-fill: #EEF0FF; --focus: #FF6482;
+  color-scheme: dark;
+}
+/* Blue for "good", orange for "needs work": safe for red-green colour blindness */
+:root.cvd { --ache: #F28A1E; --upright: #8EC5FF; --focus: #F28A1E; }
+:root.hc { --ink-soft: var(--ink); --grid: transparent; --rule: 3px; }
+:root.hc :focus-visible { outline-width: 4px; }
+:root.readable {
+  --display: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --soft: var(--display);
+  --mono: var(--display);
+}
+:root.readable body { letter-spacing: 0.02em; word-spacing: 0.08em; }
+:root.underline a { text-decoration: underline !important; text-underline-offset: 3px; }
+
+/* Arabic has no glyphs in the Latin display faces, so it uses IBM Plex Sans Arabic throughout */
+:root[lang="ar"] {
+  --display: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --soft: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --mono: "IBM Plex Sans Arabic", ui-monospace, monospace;
+  --text: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { font-size: calc(100% * var(--scale, 1)); scroll-behavior: smooth; scroll-padding-top: 96px; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+main:focus { outline: none; }
+a { color: inherit; }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: clamp(16px, 4vw, 56px); }
+.mono { font-family: var(--mono); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.mono b { font-weight: 700; }
+.soft-text { color: var(--ink-soft); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
+h2 em, h1 em { font-family: var(--soft); font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+:root[lang="ar"] h1, :root[lang="ar"] h2, :root[lang="ar"] h3 { letter-spacing: 0; line-height: 1.2; }
+:root[lang="ar"] h2 em, :root[lang="ar"] h1 em { font-style: normal; font-weight: 500; }
+:root[lang="ar"] .mono { letter-spacing: 0; text-transform: none; }
+p { margin: 0; max-width: 62ch; }
+.skip { position: absolute; inset-inline-start: 16px; top: -60px; background: var(--ink); color: var(--paper); padding: 10px 14px; z-index: 50; font-family: var(--mono); }
+.skip:focus { top: 12px; }
+
+/* Arrows point the way you read */
+:root[dir="rtl"] .arr, :root[dir="rtl"] .go { display: inline-block; transform: scaleX(-1); }
+
+/* ---------- tags, buttons, stickers ---------- */
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border: 1.5px solid var(--ink); font: 700 0.68rem/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; background: var(--paper); color: var(--ink); white-space: nowrap; }
+.tag.lime { background: var(--upright); color: var(--on-accent); border-color: var(--on-accent); }
+.tag.pink { background: var(--ache); color: var(--on-accent); border-color: var(--on-accent); }
+.tag.peri { background: var(--peri); color: var(--on-accent); border-color: var(--on-accent); }
+:root[lang="ar"] .tag { letter-spacing: 0; font-size: 0.8rem; }
+
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border: var(--rule) solid var(--ink); font: 700 1.05rem/1 var(--display); letter-spacing: -0.01em; text-decoration: none; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.btn .arr { font-family: var(--mono); }
+.btn-primary { background: var(--ink); color: var(--paper); box-shadow: 5px 5px 0 var(--upright); }
+.btn-secondary { background: var(--paper); color: var(--ink); box-shadow: 5px 5px 0 var(--shadow); }
+.btn:hover { transform: translate(-2px, -2px); }
+.btn-primary:hover { box-shadow: 7px 7px 0 var(--upright); }
+.btn-secondary:hover { box-shadow: 7px 7px 0 var(--shadow); }
+.btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--shadow); }
+
+.sticker { position: absolute; z-index: 4; display: grid; place-items: center; text-align: center; width: 128px; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--on-accent); background: var(--upright); color: var(--on-accent); box-shadow: 4px 4px 0 var(--shadow); font: 800 1rem/0.95 var(--display); letter-spacing: -0.02em; transform: rotate(var(--r, 10deg)); cursor: default; padding: 10px; align-content: center; text-transform: uppercase; }
+.sticker > span { display: block; }
+:root[lang="ar"] .sticker { line-height: 1.25; }
+.sticker:hover { animation: wobble .6s ease; }
+@keyframes wobble { 0%,100% { transform: rotate(var(--r)); } 30% { transform: rotate(calc(var(--r) - 10deg)) scale(1.05); } 60% { transform: rotate(calc(var(--r) + 6deg)); } }
+
+/* ---------- section head ---------- */
+section.block { padding-block: clamp(64px, 9vw, 120px); }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 24px 48px; align-items: end; margin-bottom: clamp(32px, 5vw, 56px); }
+.head .kicker { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.head p { color: var(--ink-soft); font-size: 1.12rem; }
+@media (max-width: 800px) { .head { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- toast ---------- */
+.toast { visibility: hidden; position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, calc(100% + 40px)); background: var(--ink); color: var(--paper); padding: 12px 16px; font: 700 0.95rem/1.35 var(--text); box-shadow: 4px 4px 0 var(--upright); transition: transform .3s ease; z-index: 60; max-width: calc(100% - 32px); }
+.toast.show { visibility: visible; transform: translate(-50%, 0); }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0s !important; }
+  html { scroll-behavior: auto; }
+}
+:root.reduce-motion *, :root.reduce-motion *::before, :root.reduce-motion *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0s !important; }
+:root.reduce-motion { scroll-behavior: auto; }
+
+.ctas { display: flex; flex-wrap: wrap; gap: 18px; }
